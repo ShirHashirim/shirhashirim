@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מוסיקת המקרא לפי סדר התנ״ך | SHV Scores by Tanakh Order</title>
+  <style>
+    :root {
+      --bg: #f8f5f0;
+      --card: #ffffff;
+      --accent: #8b4513;
+      --accent-light: #c4a484;
+      --text: #2c2c2c;
+      --muted: #666;
+      --border: #e0d6c8;
+      --link: #5c3a1e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 1.4rem;
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 2px solid var(--accent-light);
+    }
+    h1 { font-size: 1.75rem; color: var(--accent); margin-bottom: 0.3rem; }
+    .subtitle { font-size: 1rem; color: var(--muted); margin-bottom: 0.5rem; }
+    .meta { font-size: 0.88rem; color: var(--muted); }
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      margin-bottom: 1.6rem;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .section-header {
+      color: white;
+      padding: 0.75rem 1.2rem;
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+    .section-header.torah { background: linear-gradient(135deg, #1a4d2e, #2d6a4f); }
+    .section-header.neviim { background: linear-gradient(135deg, #3d2b1f, #6b4423); }
+    .section-header.ketuvim { background: linear-gradient(135deg, #4a2c0b, #8b5a2b); }
+    .book { border-bottom: 1px solid var(--border); }
+    .book:last-child { border-bottom: none; }
+    .book-title {
+      background: #f3ebe0;
+      padding: 0.55rem 1.2rem;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .book-title .count {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--muted);
+      background: white;
+      padding: 0.12rem 0.5rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .citation {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.3rem 0.9rem;
+      padding: 0.45rem 1.2rem;
+      border-bottom: 1px solid #f0ebe3;
+    }
+    .citation:last-child { border-bottom: none; }
+    .citation:hover { background: #faf7f2; }
+    .ref { font-weight: 600; min-width: 10.5rem; color: #3d2b1f; }
+    .files { display: flex; flex-wrap: wrap; gap: 0.3rem; flex: 1; }
+    .file-link {
+      display: inline-block;
+      font-size: 0.8rem;
+      padding: 0.18rem 0.5rem;
+      background: #f0e6d8;
+      border: 1px solid #d9cbb8;
+      border-radius: 4px;
+      color: var(--link);
+      text-decoration: none;
+    }
+    .file-link:hover { background: var(--accent); color: white; border-color: var(--accent); }
+    .file-link.main { background: #e8d5b8; font-weight: 500; }
+    .file-link.psalm { background: #e0ebe3; border-color: #b8d0c0; }
+    .file-link.other { background: #e8e0f0; border-color: #c8b8d8; }
+    .note { font-size: 0.78rem; color: var(--muted); font-style: italic; }
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      justify-content: center;
+      margin: 1rem 0 0.3rem;
+      font-size: 0.82rem;
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 0.3rem; }
+    .legend .dot { width: 11px; height: 11px; border-radius: 3px; }
+    @media (max-width: 640px) {
+      body { padding: 0.9rem; }
+      h1 { font-size: 1.4rem; }
+      .ref { min-width: 100%; margin-bottom: 0.15rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>מוסיקת המקרא המפוענחת</h1>
+  <div class="subtitle">La Musique de la Bible Révélée — Suzanne Haïk-Vantoura</div>
+  <div class="meta">כל התווים לפי סדר ספרי התנ״ך · All available scores in Tanakh order</div>
+  <div class="legend">
+    <span><span class="dot" style="background:#e8d5b8"></span> Choudens / Fondation Roi David</span>
+    <span><span class="dot" style="background:#e0ebe3"></span> Psalms (individual)</span>
+    <span><span class="dot" style="background:#e8e0f0"></span> Prosodia / Psalmodia</span>
+  </div>
+</header>
+
+<!-- TORAH -->
+<div class="section">
+  <div class="section-header torah">תורה · Torah</div>
+
+  <div class="book">
+    <div class="book-title">בראשית · Genesis <span class="count">9</span></div>
+    <div class="citation">
+      <div class="ref">Genesis 1:1–2:3 <span class="note">(Creation week – full)</span></div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-01_gen001_001.pdf">Message Biblique (excerpt)</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.1</a>
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_ge001-001.pdf">Prosodia 1:1</a>
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_ge001_001-003.pdf">Prosodia 1:1–3</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Genesis 22:1–14 <span class="note">(Binding of Isaac)</span></div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Editions Choudens/MBR - 03 Volume 3 Score.pdf">Vol. 3 · p.20</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Genesis 28:10–22 <span class="note">(Jacob’s Ladder – full)</span></div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-02_gen028_010.pdf">Message Biblique (excerpt)</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.17</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Genesis 33 <span class="note">(Jacob & Esau reconciled – full)</span></div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-03_gen033_001.pdf">Message Biblique (excerpt)</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.27</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Genesis 42 <span class="note">(Joseph recognizes his brothers)</span></div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-04_gen042_001.pdf">Message Biblique (excerpt)</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.40</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Genesis 43 <span class="note">(Joseph sees Benjamin)</span></div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-05_gen043_001.pdf">Message Biblique (excerpt)</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.59</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Genesis 44 <span class="note">(Joseph tests his brothers)</span></div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-06_gen044_001.pdf">Message Biblique (excerpt)</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.79</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Genesis 45 <span class="note">(Joseph reveals himself)</span></div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-07_gen045_001.pdf">Message Biblique (excerpt)</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.97</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="book">
+    <div class="book-title">שמות · Exodus <span class="count">11</span></div>
+    <div class="citation">
+      <div class="ref">Exodus 3:1–14 <span class="note">(Burning Bush)</span></div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Editions Choudens/MBR - 01 Volume 1 Score.pdf">Vol. 1 · p.29</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Exodus 14:15–31 <span class="note">(Crossing the Red Sea – full)</span></div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-08_exo014_015.pdf">Message Biblique (excerpt)</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.113</a>
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_ex014-015.pdf">Prosodia 14:15</a>
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_ex014_015-031.pdf">Prosodia 14:15–31</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Exodus 15:1–21 <span class="note">(Song of the Sea – full)</span></div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-09_exo015_001.pdf">Message Biblique (excerpt)</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.124</a>
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_ex015-001.pdf">Prosodia 15:1</a>
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_ex015_001-021.pdf">Prosodia 15:1–21</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Exodus 15:22</div>
+      <div class="files">
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_ex015-022.PDF">Prosodia</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Exodus 15:22–26</div>
+      <div class="files">
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_ex015_022-026.PDF">Prosodia</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Exodus 20:1–17 <span class="note">(Ten Commandments)</span></div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Editions Choudens/MBR - 02 Volume 2 Score.pdf">Vol. 2 · p.22</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Exodus 24:4</div>
+      <div class="files">
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_ex024-004a.pdf">Prosodia (a)</a>
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_ex024-004b.PDF">Prosodia (b)</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Exodus 34 <span class="note">(Divine Majesty passes before Moses – full)</span></div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-10_exo034_001.pdf">Message Biblique (excerpt)</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.133</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="book">
+    <div class="book-title">במדבר · Numbers <span class="count">3</span></div>
+    <div class="citation">
+      <div class="ref">Numbers 6:22–27 <span class="note">(Priestly Blessing)</span></div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Editions Choudens/MBR - 01 Volume 1 Score.pdf">Vol. 1 · p.16</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Numbers 15:37–41 <span class="note">(Tsitsit commandments)</span></div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-11_num015_037.pdf">Message Biblique (excerpt)</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.144</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Numbers 24:3–9 <span class="note">(Balaam’s oracle)</span></div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-12_num024_003.pdf">Message Biblique (excerpt)</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.147</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="book">
+    <div class="book-title">דברים · Deuteronomy <span class="count">3</span></div>
+    <div class="citation">
+      <div class="ref">Deuteronomy 6:4–9 <span class="note">(Shema)</span></div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Editions Choudens/MBR - 01 Volume 1 Score.pdf">Vol. 1 · p.3</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Deuteronomy 11:13–21 <span class="note">(I will give the rain…)</span></div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-13_deu011_013.pdf">Message Biblique (excerpt)</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.150</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Deuteronomy 16:2</div>
+      <div class="files">
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_de016-002.PDF">Prosodia</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NEVI'IM -->
+<div class="section">
+  <div class="section-header neviim">נביאים · Nevi'im</div>
+
+  <div class="book">
+    <div class="book-title">שמואל א׳ · 1 Samuel <span class="count">1</span></div>
+    <div class="citation">
+      <div class="ref">1 Samuel 7:1</div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-14_1sa007_001.pdf">Message Biblique</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="book">
+    <div class="book-title">שמואל ב׳ · 2 Samuel <span class="count">3</span></div>
+    <div class="citation">
+      <div class="ref">2 Samuel 1:19–27 <span class="note">(David’s Dirge)</span></div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Editions Choudens/MBR - 01 Volume 1 Score.pdf">Vol. 1 · p.12</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">2 Samuel 7:1–17 <span class="note">(A temple for the Lord)</span></div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.156</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">2 Samuel 22 <span class="note">(David’s Song – full)</span></div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-15_2sa022_001.pdf">Message Biblique (excerpt)</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.164</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="book">
+    <div class="book-title">מלכים א׳ · 1 Kings <span class="count">1</span></div>
+    <div class="citation">
+      <div class="ref">1 Kings 10:1–13 <span class="note">(Queen of Sheba)</span></div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-16_1ki010_001.pdf">Message Biblique (excerpt)</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.177</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="book">
+    <div class="book-title">מלכים ב׳ · 2 Kings <span class="count">1</span></div>
+    <div class="citation">
+      <div class="ref">2 Kings 19:15–19 <span class="note">(Hezekiah’s prayer)</span></div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-17_2ki019_015.pdf">Message Biblique (excerpt)</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.185</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="book">
+    <div class="book-title">ישעיהו · Isaiah <span class="count">11</span></div>
+    <div class="citation">
+      <div class="ref">Isaiah 2:1</div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-32_isa002_001.pdf">Message Biblique</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Isaiah 6:1</div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-33_isa006_001.pdf">Message Biblique</a>
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_is006-001.pdf">Prosodia</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Isaiah 11:1–9</div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Editions Choudens/MBR - 02 Volume 2 Score.pdf">Vol. 2 · p.5</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Isaiah 12:1</div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-34_isa012_001.pdf">Message Biblique</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Isaiah 35:1</div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-35_isa035_001.pdf">Message Biblique</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Isaiah 37:15</div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-36_isa037_015.pdf">Message Biblique</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Isaiah 40:6</div>
+      <div class="files">
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_is040-006.PDF">Prosodia</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Isaiah 53:1</div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-37_isa053_001.pdf">Message Biblique</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Isaiah 60:1</div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-38_isa060_001.pdf">Message Biblique</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Isaiah 60:1–6</div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Editions Choudens/MBR - 03 Volume 3 Score.pdf">Vol. 3 · p.14</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Isaiah 61:1</div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-39_isa061_001.pdf">Message Biblique</a>
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_is061-001.pdf">Prosodia</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="book">
+    <div class="book-title">יחזקאל · Ezekiel <span class="count">1</span></div>
+    <div class="citation">
+      <div class="ref">Ezekiel 37:1</div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-25_eze037_001.pdf">Message Biblique</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="book">
+    <div class="book-title">יואל · Joel <span class="count">1</span></div>
+    <div class="citation">
+      <div class="ref">Joel 1:1</div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-27_joe001_001.pdf">Message Biblique</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="book">
+    <div class="book-title">עמוס · Amos <span class="count">1</span></div>
+    <div class="citation">
+      <div class="ref">Amos 1:1–9</div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Editions Choudens/MBR - 03 Volume 3 Score.pdf">Vol. 3 · p.33</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="book">
+    <div class="book-title">יונה · Jonah <span class="count">4</span></div>
+    <div class="citation">
+      <div class="ref">Jonah 1:1</div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-28_jon001_001.pdf">Message Biblique</a>
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_jo001-001.pdf">Prosodia</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Jonah 2:1</div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-29_jon002_001.pdf">Message Biblique</a>
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_jo002-001.pdf">Prosodia</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Jonah 3:1</div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-30_jon003_001.pdf">Message Biblique</a>
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_jo003-001.pdf">Prosodia</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Jonah 4:1</div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-31_jon004_001.pdf">Message Biblique</a>
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_jo004-001.pdf">Prosodia</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="book">
+    <div class="book-title">מיכה · Micah <span class="count">2</span></div>
+    <div class="citation">
+      <div class="ref">Micah 1:1</div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-40_mic001_001.pdf">Message Biblique</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Micah 4:1</div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-41_mic004_001.pdf">Message Biblique</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="book">
+    <div class="book-title">זכריה · Zechariah <span class="count">1</span></div>
+    <div class="citation">
+      <div class="ref">Zechariah 1:1</div>
+      <div class="files">
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_ze001-001.pdf">Prosodia</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- KETUVIM -->
+<div class="section">
+  <div class="section-header ketuvim">כתובים · Ketuvim</div>
+
+  <div class="book">
+    <div class="book-title">תהילים · Psalms <span class="count">150 + selections</span></div>
+    <div class="citation">
+      <div class="ref">Individual files</div>
+      <div class="files">
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/">psalm001–070</a>
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/">psalm071–150</a>
+      </div>
+    </div>
+	
+    <div class="citation">
+      <div class="ref">Psalm 1</div>
+      <div class="files">
+       
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm001.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 3</div>
+      <div class="files">
+        
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm003.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 6</div>
+      <div class="files">
+        
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm006.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 7</div>
+      <div class="files">
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Psalmodia/shv_ps007-001.pdf">Psalmodia</a>
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm007.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 8</div>
+      <div class="files">
+        
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm008.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 13</div>
+      <div class="files">
+       
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm013.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 16</div>
+      <div class="files">
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Psalmodia/shv_ps016_001b.pdf">Psalmodia</a>
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Psalmodia/shv_ps016_1999ed.pdf">1999 ed.</a>
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm016.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 19</div>
+      <div class="files">
+        
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm019.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 22</div>
+      <div class="files">
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Psalmodia/shv_ps022-001.pdf">Psalmodia</a>
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm022.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 23</div>
+      <div class="files">
+        
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm023.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 24</div>
+      <div class="files">
+        
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm024.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 27</div>
+      <div class="files">
+        
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm027.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 29</div>
+      <div class="files">
+        
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm029.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 34</div>
+      <div class="files">
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Psalmodia/shv_ps034-001.pdf">Psalmodia</a>
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm034.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 37</div>
+      <div class="files">
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Psalmodia/shv_ps037-001.pdf">Psalmodia</a>
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm037.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 40</div>
+      <div class="files">
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Psalmodia/shv_ps040-001.pdf">Psalmodia</a>
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm040.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 42</div>
+      <div class="files">
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Psalmodia/shv_ps042-001.pdf">Psalmodia</a>
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm042.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 43</div>
+      <div class="files">
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Psalmodia/shv_ps043-001.pdf">Psalmodia</a>
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm043.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 52</div>
+      <div class="files">
+       
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Psalmodia/shv_ps052-001.pdf">Psalmodia</a>
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm052.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 62</div>
+      <div class="files">
+       
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm062.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 67</div>
+      <div class="files">
+       
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm067.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 70</div>
+      <div class="files">
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Psalmodia/shv_ps070-001.pdf">Psalmodia</a>
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm070.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 93</div>
+      <div class="files">
+        
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/psalm093.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 96</div>
+      <div class="files">
+        
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/psalm096.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 98</div>
+      <div class="files">
+       
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/psalm098.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 100</div>
+      <div class="files">
+       
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Psalmodia/shv_pss100_01.pdf">Psalmodia 1</a>
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Psalmodia/shv_pss100_02.pdf">Psalmodia 2</a>
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/psalm100.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 113</div>
+      <div class="files">
+       
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/psalm113.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 117</div>
+      <div class="files">
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Psalmodia/shv_ps117-001.pdf">Psalmodia</a>
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/psalm117.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 121</div>
+      <div class="files">
+       
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/psalm121.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 122</div>
+      <div class="files">
+        
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/psalm122.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 123</div>
+      <div class="files">
+        
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/psalm123.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 130</div>
+      <div class="files">
+        
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/psalm130.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 131</div>
+      <div class="files">
+        
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/psalm131.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 133</div>
+      <div class="files">
+        
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/psalm133.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 137</div>
+      <div class="files">
+        
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/psalm137.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 138</div>
+      <div class="files">
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Psalmodia/shv_ps138-001.pdf">Psalmodia</a>
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/psalm138.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 148</div>
+      <div class="files">
+       
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/psalm148.pdf">Individual</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Psalm 150</div>
+      <div class="files">
+        
+        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/psalm150.pdf">Individual</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="book">
+    <div class="book-title">משלי · Proverbs <span class="count">3</span></div>
+    <div class="citation">
+      <div class="ref">Proverbs 31:1</div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-23_pro031_001.pdf">Message Biblique</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Proverbs 31:10</div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-24_pro031_010.pdf">Message Biblique</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Proverbs 31 (1999 ed.)</div>
+      <div class="files">
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Psalmodia/shv_pr031_1999ed.pdf">Psalmodia</a>
+      </div>
+    </div>
+  </div>
+
+ <div class="book">
+    <div class="book-title">שיר השירים · Song of Songs <span class="count">2</span></div>
+    <div class="citation">
+      <div class="ref">Song of Songs 1:1–4</div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Editions Choudens/Sos1v1-4.pdf">Song of Songs 1:1–4</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Song of Songs (complete)</div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Editions Choudens/MBR - 04 Song of Songs Score.pdf">Full Score</a>
+      </div>
+    </div>
+  </div>
+  
+  <div class="book">
+    <div class="book-title">רות · Ruth <span class="count">2</span></div>
+    <div class="citation">
+      <div class="ref">Ruth (complete)</div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/06_ruth001.pdf">Ch.1</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/06_ruth002.pdf">Ch.2</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/06_ruth003.pdf">Ch.3</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/06_ruth004.pdf">Ch.4</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Ruth 1:1</div>
+      <div class="files">
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_ru001-001.pdf">Prosodia</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="book">
+    <div class="book-title">איכה · Lamentations <span class="count">2</span></div>
+    <div class="citation">
+      <div class="ref">Lamentations 1:1–2</div>
+      <div class="files">
+        
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Lamentations (complete)</div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/05_lamentations001.pdf">Ch.1</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/05_lamentations002.pdf">Ch.2</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/05_lamentations003.pdf">Ch.3</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/05_lamentations004.pdf">Ch.4</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/05_lamentations005.pdf">Ch.5</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="book">
+    <div class="book-title">קהלת · Ecclesiastes <span class="count">2</span></div>
+    <div class="citation">
+      <div class="ref">Ecclesiastes 1:1–9</div>
+      <div class="files">
+       
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Ecclesiastes (complete)</div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/04_ecclesiastes001.pdf">Ch.1</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/04_ecclesiastes002.pdf">Ch.2</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/04_ecclesiastes003.pdf">Ch.3</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/04_ecclesiastes004.pdf">Ch.4</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/04_ecclesiastes005.pdf">Ch.5</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/04_ecclesiastes006.pdf">Ch.6</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/04_ecclesiastes007.pdf">Ch.7</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/04_ecclesiastes008.pdf">Ch.8</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/04_ecclesiastes009.pdf">Ch.9</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/04_ecclesiastes010.pdf">Ch.10</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/04_ecclesiastes011.pdf">Ch.11</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/04_ecclesiastes012.pdf">Ch.12</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="book">
+    <div class="book-title">אסתר · Esther <span class="count">2</span></div>
+    <div class="citation">
+      <div class="ref">Esther 5:1–3</div>
+      <div class="files">
+        
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Esther (complete)</div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/03_esther001.pdf">Ch.1</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/03_esther002.pdf">Ch.2</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/03_esther003.pdf">Ch.3</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/03_esther004.pdf">Ch.4</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/03_esther005.pdf">Ch.5</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/03_esther006.pdf">Ch.6</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/03_esther007.pdf">Ch.7</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/03_esther008.pdf">Ch.8</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/03_esther009.pdf">Ch.9</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/03_esther010.pdf">Ch.10</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="book">
+    <div class="book-title">עזרא · Ezra <span class="count">1</span></div>
+    <div class="citation">
+      <div class="ref">Ezra 3:1</div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-26_ezr003_001.pdf">Message Biblique</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="book">
+    <div class="book-title">נחמיה · Nehemiah <span class="count">2</span></div>
+    <div class="citation">
+      <div class="ref">Nehemiah 1:1</div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-42_neh001_001.pdf">Message Biblique</a>
+        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_ne001_1999ed.pdf">Prosodia 1999</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">Nehemiah 12 <span class="note">(Dedication of the wall of Jerusalem)</span></div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-43_neh012_027.pdf">Message Biblique (excerpt)</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.349</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="book">
+    <div class="book-title">דברי הימים א׳ · 1 Chronicles <span class="count">5</span></div>
+    <div class="citation">
+      <div class="ref">1 Chronicles 9:1</div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-22_1ch009_001.pdf">Message Biblique</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">1 Chronicles 15:14–29 <span class="note">(Transfer of the Ark)</span></div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-18_1ch015_014.pdf">Message Biblique (excerpt)</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.188</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">1 Chronicles 16:1–7 <span class="note">(Installation of the Ark)</span></div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-19_1ch016_001.pdf">Message Biblique (excerpt)</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.199</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">1 Chronicles 16:8–36 <span class="note">(Song of the Ark)</span></div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-20_1ch016_008.pdf">Message Biblique (excerpt)</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.204</a>
+      </div>
+    </div>
+    <div class="citation">
+      <div class="ref">1 Chronicles 17:1–15 <span class="note">(A temple for the Lord)</span></div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-21_1ch017_001.pdf">Message Biblique (excerpt)</a>
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.213</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="book">
+    <div class="book-title">דברי הימים ב׳ · 2 Chronicles <span class="count">1</span></div>
+    <div class="citation">
+      <div class="ref">2 Chronicles 9:1–9 <span class="note">(Queen of Sheba – parallel)</span></div>
+      <div class="files">
+        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.220</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>Sources:  Suzanne Haïk-Vantoura – <em>La Musique de la Bible Révélée</em></p>
+</footer>
+
+</body>
+</html>
