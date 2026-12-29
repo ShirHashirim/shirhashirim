@@ -127,6 +127,8 @@ Checks 1–3 are independent per page, so they run in parallel.
 - `institutionroidavid/index.html` forwarded to a doubled folder name (404); it now uses the full path.
 - Every page has a way home: the shared menu, or a "Home" bar on the archived site and the Library 7.0 file list. `mping/` and the Google verification file are for services, not visitors, so they have none.
 - The Facebook page is linked in the footer of every redesigned page and on the archived contact page. It replaces the Like widget on the old home page.
+- DigitalOcean serves folder addresses without redirecting to the final slash (`/files`), which breaks relative links. A short script at the top of each folder's `index.html` adds the slash.
+- Preview: the `redesign` branch is served at `/redesign/` by a second static site component in the DigitalOcean app. Delete that component after merging.
 - `intro/` no longer asks for a language: it forwards to the introduction in the current one. Its three links remain only for browsers without JavaScript.
 - Introductions are separate pages, so the language buttons there go to the matching page. They are linked by `hreflang` in each page head.
 - Verified: 108 layout checks (11 pages, widths 320/375/768/1280, each language), player controls, language memory, all links.

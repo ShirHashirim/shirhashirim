@@ -2,6 +2,10 @@
 <html lang="he" dir="rtl" data-lang="he" data-page-lang="he">
 <head>
 <meta charset="UTF-8">
+<script>
+// The server also answers folder addresses without the final slash, which breaks the relative links below.
+if (!/\/$|\.html$/.test(location.pathname)) location.replace(location.pathname + '/' + location.search + location.hash);
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title data-en="מבוא - שיר השירים" data-he="מבוא - שיר השירים" data-fr="מבוא - שיר השירים">מבוא - שיר השירים</title>
 <link rel="stylesheet" href="../css/site.css">
