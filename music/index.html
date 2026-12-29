@@ -1,92 +1,135 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>Random Song Player</title>
-    <style>
-      .banner {
-        background-color: lightgray;
-        padding: 10px;
-        text-align: center;
-      }
-      select {
-        margin: 10px;
-      }
-    </style>
-  </head>
-  <body onload="loadSongList()">
-    <div class="banner" id="banner"></div>
-    <select id="songSelect"></select>
-    <button id="playButton">Play</button>
-    <button id="replayButton">Replay</button>
-    <button id="restartButton">Restart</button>
-    <button id="stopButton">Stop</button>
-    <script>
-      const audio = new Audio();
-      const playButton = document.getElementById("playButton");
-      const replayButton = document.getElementById("replayButton");
-      const restartButton = document.getElementById("restartButton");
-      const stopButton = document.getElementById("stopButton");
-      const banner = document.getElementById("banner");
-      const songSelect = document.getElementById("songSelect");
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-en="Play me a melody" data-he="תנגן לי ניגון" data-fr="Joue-moi une mélodie">Play me a melody</title>
+<link rel="stylesheet" href="../css/site.css">
+<script src="../script/site.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../"><span class="t" lang="en" dir="ltr">Shir Hashirim</span><span class="t" lang="he" dir="rtl">שיר השירים</span><span class="t" lang="fr" dir="ltr">Shir Hashirim</span></a>
+  <div class="langs">
+    <button type="button" value="he" lang="he" aria-label="עברית">עב</button>
+    <button type="button" value="en" lang="en" aria-label="English">EN</button>
+    <button type="button" value="fr" lang="fr" aria-label="Français">FR</button>
+  </div>
+  <nav class="nav">
+    <a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg><span><span class="t" lang="en" dir="ltr">Home</span><span class="t" lang="he" dir="rtl">בית</span><span class="t" lang="fr" dir="ltr">Accueil</span></span></a>
+    <a href="../songs.html" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span><span class="t" lang="en" dir="ltr">Listen</span><span class="t" lang="he" dir="rtl">האזנה</span><span class="t" lang="fr" dir="ltr">Écouter</span></span></a>
+    <a href="../files/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l4 4v16H6z"/><path d="M9 11h7M9 15h7"/></svg><span><span class="t" lang="en" dir="ltr">Scores</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partitions</span></span></a>
+    <a href="../files/books.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1zM12 6v14"/></svg><span><span class="t" lang="en" dir="ltr">Study</span><span class="t" lang="he" dir="rtl">המחקר</span><span class="t" lang="fr" dir="ltr">Étude</span></span></a>
+  </nav>
+</header>
 
-      function loadSongList() {
-        const songs = ["01 - Psalm 100.mp3","01 - Psalm 23.mp3","01 - Psalm 96.mp3","01 - Song 1_1-17.mp3","02 - Isaiah 11_1-9.mp3","02 - Numbers 6_22-27.mp3","02 - Psalm 52.mp3","02 - Song 2_1-17.mp3","03 - Psalm 1.mp3","03 - Psalm 131.mp3","03 - Psalm 24.mp3","03 - Song 3_1-11.mp3","04 - Psalm 13.mp3","04 - Psalm 27.mp3","04 - Ruth 1_1-22.mp3","04 - Song 1_1-3.mp3","04 - Song 4_1-16.mp3","05 - Psalm 29.mp3","05 - Psalm 6.mp3","05 - Psalm 67.mp3","05 - Ruth 2_1-23.mp3","05 - Song 5_1-16.mp3","06 - Ecclesiastes 1_1-9.mp3","06 - Lamentations 1_1-3.mp3","06 - Psalm 137.mp3","06 - Ruth 3_1-18.mp3","06 - Song 6_1-12.mp3","07 - Exodus 20_1-17.mp3","07 - Isaiah 60_1-5.mp3","07 - Psalm 133.mp3","07 - Ruth 4_1-22.mp3","07 - Song 7_1-14.mp3","08 - Deuteronomy 6_4-9.mp3","08 - Psalm 148.mp3","08 - Psalm 19.mp3","08 - Song 8_1-14.mp3","09 - Genesis 22_1-14.mp3","09 - Psalm 150.mp3","09 - Psalm 3.mp3","10 - 2 Samuel 1_19-27.mp3","10 - Psalm 113.mp3","10 - Psalm 8.mp3","11 - Psalm 122.mp3","11 - Psalm 93.mp3","11 - Psalm 98.mp3","12 - Psalm 121.mp3","12 - Psalm 123.mp3","12 - Psalm 130.mp3","13 - Amos 1_1-9.mp3","13 - Esther 5_1-3.mp3","14 - Exodus 3_1-14.mp3","14 - Psalm 62.mp3"];
-        songs.forEach(function(song) {
-          const option = document.createElement("option");
-          option.value = song;
-          option.innerText = song;
-          songSelect.appendChild(option);
-        });
-        songSelect.addEventListener("change", function() {
-          audio.src = songSelect.value;
-          audio.play();
-          updateBanner();
-          updatePlayButton();
-        });
-        loadAndPlayRandomSong();
-      }
+<main>
+<div class="player">
+  <h1><span class="t" lang="en" dir="ltr">Play me a melody</span><span class="t" lang="he" dir="rtl">תנגן לי ניגון</span><span class="t" lang="fr" dir="ltr">Joue-moi une mélodie</span></h1>
+  <div class="now" id="now" aria-live="polite"></div>
+  <select id="pick" aria-label="Melody / ניגון / Mélodie"></select>
+  <button class="btn primary" id="play" type="button"><span id="when-paused"><span class="t" lang="en" dir="ltr">Play</span><span class="t" lang="he" dir="rtl">נגן</span><span class="t" lang="fr" dir="ltr">Lecture</span></span><span id="when-playing" hidden><span class="t" lang="en" dir="ltr">Pause</span><span class="t" lang="he" dir="rtl">השהה</span><span class="t" lang="fr" dir="ltr">Pause</span></span></button>
+  <div class="trio">
+    <button class="btn" id="replay" type="button"><span class="t" lang="en" dir="ltr">Replay</span><span class="t" lang="he" dir="rtl">מההתחלה</span><span class="t" lang="fr" dir="ltr">Rejouer</span></button>
+    <button class="btn" id="another" type="button"><span class="t" lang="en" dir="ltr">Another</span><span class="t" lang="he" dir="rtl">ניגון אחר</span><span class="t" lang="fr" dir="ltr">Une autre</span></button>
+    <button class="btn" id="stop" type="button"><span class="t" lang="en" dir="ltr">Stop</span><span class="t" lang="he" dir="rtl">עצור</span><span class="t" lang="fr" dir="ltr">Arrêter</span></button>
+  </div>
+</div>
+</main>
 
-      function loadAndPlayRandomSong() {
-        const randomIndex = Math.floor(Math.random() * songSelect.options.length);
-        songSelect.selectedIndex = randomIndex;
-        audio.src = songSelect.value;
-        audio.play();
-        updateBanner();
-        updatePlayButton();
-      }
+<footer><span class="t" lang="en" dir="ltr">The Music of the Bible Revealed, by Suzanne Haïk-Vantoura</span><span class="t" lang="he" dir="rtl">מוזיקת המקרא המפוענחת, סוזן הייק־ונטורה</span><span class="t" lang="fr" dir="ltr">La Musique de la Bible révélée, de Suzanne Haïk-Vantoura</span><a class="fb" href="https://www.facebook.com/biblerevealed/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-3 0-5 2-5 5v2H6v4h3v7h4v-7h3l1-4h-4V9c0-.6.4-1 1-1z"/></svg><span class="t" lang="en" dir="ltr">Join us on Facebook</span><span class="t" lang="he" dir="rtl">הצטרפו אלינו בפייסבוק</span><span class="t" lang="fr" dir="ltr">Rejoignez-nous sur Facebook</span></a></footer>
+<script>
+const SONGS = [
+  {"file": "01 - Psalm 100.mp3", "en": "Psalm 100", "he": "תהילים ק", "fr": "Psaume 100"},
+  {"file": "01 - Psalm 23.mp3", "en": "Psalm 23", "he": "תהילים כג", "fr": "Psaume 23"},
+  {"file": "01 - Psalm 96.mp3", "en": "Psalm 96", "he": "תהילים צו", "fr": "Psaume 96"},
+  {"file": "01 - Song 1_1-17.mp3", "en": "Song of Songs 1:1–17", "he": "שיר השירים א, א–יז", "fr": "Cantique des cantiques 1, 1–17"},
+  {"file": "02 - Isaiah 11_1-9.mp3", "en": "Isaiah 11:1–9", "he": "ישעיהו יא, א–ט", "fr": "Isaïe 11, 1–9"},
+  {"file": "02 - Numbers 6_22-27.mp3", "en": "Numbers 6:22–27", "he": "במדבר ו, כב–כז", "fr": "Nombres 6, 22–27"},
+  {"file": "02 - Psalm 52.mp3", "en": "Psalm 52", "he": "תהילים נב", "fr": "Psaume 52"},
+  {"file": "02 - Song 2_1-17.mp3", "en": "Song of Songs 2:1–17", "he": "שיר השירים ב, א–יז", "fr": "Cantique des cantiques 2, 1–17"},
+  {"file": "03 - Psalm 1.mp3", "en": "Psalm 1", "he": "תהילים א", "fr": "Psaume 1"},
+  {"file": "03 - Psalm 131.mp3", "en": "Psalm 131", "he": "תהילים קלא", "fr": "Psaume 131"},
+  {"file": "03 - Psalm 24.mp3", "en": "Psalm 24", "he": "תהילים כד", "fr": "Psaume 24"},
+  {"file": "03 - Song 3_1-11.mp3", "en": "Song of Songs 3:1–11", "he": "שיר השירים ג, א–יא", "fr": "Cantique des cantiques 3, 1–11"},
+  {"file": "04 - Psalm 13.mp3", "en": "Psalm 13", "he": "תהילים יג", "fr": "Psaume 13"},
+  {"file": "04 - Psalm 27.mp3", "en": "Psalm 27", "he": "תהילים כז", "fr": "Psaume 27"},
+  {"file": "04 - Ruth 1_1-22.mp3", "en": "Ruth 1:1–22", "he": "רות א, א–כב", "fr": "Ruth 1, 1–22"},
+  {"file": "04 - Song 1_1-3.mp3", "en": "Song of Songs 1:1–3", "he": "שיר השירים א, א–ג", "fr": "Cantique des cantiques 1, 1–3"},
+  {"file": "04 - Song 4_1-16.mp3", "en": "Song of Songs 4:1–16", "he": "שיר השירים ד, א–טז", "fr": "Cantique des cantiques 4, 1–16"},
+  {"file": "05 - Psalm 29.mp3", "en": "Psalm 29", "he": "תהילים כט", "fr": "Psaume 29"},
+  {"file": "05 - Psalm 6.mp3", "en": "Psalm 6", "he": "תהילים ו", "fr": "Psaume 6"},
+  {"file": "05 - Psalm 67.mp3", "en": "Psalm 67", "he": "תהילים סז", "fr": "Psaume 67"},
+  {"file": "05 - Ruth 2_1-23.mp3", "en": "Ruth 2:1–23", "he": "רות ב, א–כג", "fr": "Ruth 2, 1–23"},
+  {"file": "05 - Song 5_1-16.mp3", "en": "Song of Songs 5:1–16", "he": "שיר השירים ה, א–טז", "fr": "Cantique des cantiques 5, 1–16"},
+  {"file": "06 - Ecclesiastes 1_1-9.mp3", "en": "Ecclesiastes 1:1–9", "he": "קהלת א, א–ט", "fr": "Ecclésiaste 1, 1–9"},
+  {"file": "06 - Lamentations 1_1-3.mp3", "en": "Lamentations 1:1–3", "he": "איכה א, א–ג", "fr": "Lamentations 1, 1–3"},
+  {"file": "06 - Psalm 137.mp3", "en": "Psalm 137", "he": "תהילים קלז", "fr": "Psaume 137"},
+  {"file": "06 - Ruth 3_1-18.mp3", "en": "Ruth 3:1–18", "he": "רות ג, א–יח", "fr": "Ruth 3, 1–18"},
+  {"file": "06 - Song 6_1-12.mp3", "en": "Song of Songs 6:1–12", "he": "שיר השירים ו, א–יב", "fr": "Cantique des cantiques 6, 1–12"},
+  {"file": "07 - Exodus 20_1-17.mp3", "en": "Exodus 20:1–17", "he": "שמות כ, א–יז", "fr": "Exode 20, 1–17"},
+  {"file": "07 - Isaiah 60_1-5.mp3", "en": "Isaiah 60:1–5", "he": "ישעיהו ס, א–ה", "fr": "Isaïe 60, 1–5"},
+  {"file": "07 - Psalm 133.mp3", "en": "Psalm 133", "he": "תהילים קלג", "fr": "Psaume 133"},
+  {"file": "07 - Ruth 4_1-22.mp3", "en": "Ruth 4:1–22", "he": "רות ד, א–כב", "fr": "Ruth 4, 1–22"},
+  {"file": "07 - Song 7_1-14.mp3", "en": "Song of Songs 7:1–14", "he": "שיר השירים ז, א–יד", "fr": "Cantique des cantiques 7, 1–14"},
+  {"file": "08 - Deuteronomy 6_4-9.mp3", "en": "Deuteronomy 6:4–9", "he": "דברים ו, ד–ט", "fr": "Deutéronome 6, 4–9"},
+  {"file": "08 - Psalm 148.mp3", "en": "Psalm 148", "he": "תהילים קמח", "fr": "Psaume 148"},
+  {"file": "08 - Psalm 19.mp3", "en": "Psalm 19", "he": "תהילים יט", "fr": "Psaume 19"},
+  {"file": "08 - Song 8_1-14.mp3", "en": "Song of Songs 8:1–14", "he": "שיר השירים ח, א–יד", "fr": "Cantique des cantiques 8, 1–14"},
+  {"file": "09 - Genesis 22_1-14.mp3", "en": "Genesis 22:1–14", "he": "בראשית כב, א–יד", "fr": "Genèse 22, 1–14"},
+  {"file": "09 - Psalm 150.mp3", "en": "Psalm 150", "he": "תהילים קנ", "fr": "Psaume 150"},
+  {"file": "09 - Psalm 3.mp3", "en": "Psalm 3", "he": "תהילים ג", "fr": "Psaume 3"},
+  {"file": "10 - 2 Samuel 1_19-27.mp3", "en": "2 Samuel 1:19–27", "he": "שמואל ב׳ א, יט–כז", "fr": "2 Samuel 1, 19–27"},
+  {"file": "10 - Psalm 113.mp3", "en": "Psalm 113", "he": "תהילים קיג", "fr": "Psaume 113"},
+  {"file": "10 - Psalm 8.mp3", "en": "Psalm 8", "he": "תהילים ח", "fr": "Psaume 8"},
+  {"file": "11 - Psalm 122.mp3", "en": "Psalm 122", "he": "תהילים קכב", "fr": "Psaume 122"},
+  {"file": "11 - Psalm 93.mp3", "en": "Psalm 93", "he": "תהילים צג", "fr": "Psaume 93"},
+  {"file": "11 - Psalm 98.mp3", "en": "Psalm 98", "he": "תהילים צח", "fr": "Psaume 98"},
+  {"file": "12 - Psalm 121.mp3", "en": "Psalm 121", "he": "תהילים קכא", "fr": "Psaume 121"},
+  {"file": "12 - Psalm 123.mp3", "en": "Psalm 123", "he": "תהילים קכג", "fr": "Psaume 123"},
+  {"file": "12 - Psalm 130.mp3", "en": "Psalm 130", "he": "תהילים קל", "fr": "Psaume 130"},
+  {"file": "13 - Amos 1_1-9.mp3", "en": "Amos 1:1–9", "he": "עמוס א, א–ט", "fr": "Amos 1, 1–9"},
+  {"file": "13 - Esther 5_1-3.mp3", "en": "Esther 5:1–3", "he": "אסתר ה, א–ג", "fr": "Esther 5, 1–3"},
+  {"file": "14 - Exodus 3_1-14.mp3", "en": "Exodus 3:1–14", "he": "שמות ג, א–יד", "fr": "Exode 3, 1–14"},
+  {"file": "14 - Psalm 62.mp3", "en": "Psalm 62", "he": "תהילים סב", "fr": "Psaume 62"}
+];
+const $ = (id) => document.getElementById(id);
+const audio = new Audio();
+const pick = $('pick');
 
-      function updateBanner() {
-        const songName = audio.src;
-        banner.innerText = `Now playing: ${songName}`;
-      }
+SONGS.forEach((s, i) => pick.add(new Option(s.en, i)));
 
-      function updatePlayButton() {
-        playButton.innerText = audio.paused ? "Resume" : "Pause";
-        playButton.addEventListener("click", function() {
-          if (audio.paused) {
-            audio.play();
-            updatePlayButton();
-          } else {
-            audio.pause();
-            updatePlayButton();
-          }
-        });
-      }
+function showNames() {
+  const lang = document.documentElement.lang;
+  SONGS.forEach((s, i) => { pick.options[i].text = s[lang]; });
+  $('now').textContent = SONGS[pick.value][lang];
+}
+function showState() {
+  $('when-paused').hidden = !audio.paused;
+  $('when-playing').hidden = audio.paused;
+}
+// Phones refuse playback that no tap started; the button then stays on "Play".
+function start() { audio.play().catch(showState); }
+function load(i) {
+  pick.value = i;
+  audio.src = encodeURIComponent(SONGS[i].file);
+  showNames();
+  start();
+}
+function loadRandom() {
+  let i;
+  do { i = Math.floor(Math.random() * SONGS.length); } while (audio.src && i === Number(pick.value));
+  load(i);
+}
 
-      replayButton.addEventListener("click", function() {
-        audio.currentTime = 0;
-        audio.play();
-      });
-
-      restartButton.addEventListener("click", function() {
-        loadAndPlayRandomSong();
-      });
-
-      stopButton.addEventListener("click", function() {
-        audio.pause();
-        audio.currentTime = 0;
-      });
-    </script>
-  </body>
+['play', 'pause', 'ended'].forEach((e) => audio.addEventListener(e, showState));
+$('play').addEventListener('click', () => { audio.paused ? start() : audio.pause(); });
+$('replay').addEventListener('click', () => { audio.currentTime = 0; start(); });
+$('another').addEventListener('click', loadRandom);
+$('stop').addEventListener('click', () => { audio.pause(); audio.currentTime = 0; });
+pick.addEventListener('change', () => load(Number(pick.value)));
+document.addEventListener('langchange', showNames);
+loadRandom();
+</script>
+</body>
 </html>
-

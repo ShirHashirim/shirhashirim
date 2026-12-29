@@ -1,0 +1,168 @@
+/*
+Magalith Tanach Pro, copyright Sami Artur Mandelbaum (Samtype Foundry). Commercial font, all rights reserved.
+Used under the site owner's licence. The file is not in this public repository: it is loaded from tanach.geulah.org.il,
+whose server must allow it with the header  Access-Control-Allow-Origin: https://shirhashirim.org.il
+*/
+@font-face {
+    font-family: 'Magalith Tanach Pro';
+    src: local('Magalith Tanach Pro'), local('MagalithTanachPro-Regular'),
+        url(https://tanach.geulah.org.il/src/fonts/MagalithTanachPro.woff2) format('woff2');
+    font-weight: normal;
+    font-style: normal;
+    font-display: fallback;
+}
+
+.console {
+    font-family: "Lucida Console", "Courier New", monospace;
+}
+
+.small {
+  font-size: smaller;
+}
+
+.bigger {
+  font-size: larger;
+}
+
+.superscript {
+    vertical-align: super;
+    line-height: normal;    
+    position: relative;
+}
+
+.subscript
+{
+    vertical-align: sub;
+    line-height: normal;
+    position: relative;
+}
+
+.error-text-area {
+    font-family: CharisSIL-I,"Times New Roman",serif;
+    color: red;
+    font-style: normal;
+    font-weight: bold;
+}
+
+
+.source-text-area {
+    font-family: "Magalith Tanach Pro",serif;
+}
+
+.source-text-area-title {
+    font-family: "Magalith Tanach Pro",serif;
+    font-style: normal;
+    font-weight: bolder;
+}
+
+.verse-text-area {
+    font-family: "Magalith Tanach Pro",serif;
+}
+.comment-text-area {
+    font-family: "Magalith Tanach Pro",serif;
+    background-color: lightgreen;
+}
+.editornotes-text-area {
+    font-family: "Magalith Tanach Pro",serif;
+        background-color: violet;
+}
+.hebrew-text-area {
+    font-family: "Magalith Tanach Pro",serif;
+        background-color: lightgray;
+}
+
+.source-text-highlighted-area{
+    font-family: "Magalith Tanach Pro",serif;
+    background-color: lightblue;
+}
+/* ﻿קרי_וכתיב */
+.comment-text-area-1 {
+    font-family: "Magalith Tanach Pro",serif;
+    color: rgb(220, 10, 60);
+    background-color: lightgreen;
+}
+
+/* טעמים */
+.comment-text-area-2 {
+    font-family: "Magalith Tanach Pro",serif;
+    color:  rgb(220, 20, 60);
+    background-color: lightgreen;
+}
+
+/* סימון */
+.comment-text-area-3 {
+    font-family: "Magalith Tanach Pro",serif;
+    color:  rgb(220, 30, 60);
+    background-color: lightgreen;
+}
+
+/* הבהרה */
+.comment-text-area-4 {
+    font-family: "Magalith Tanach Pro",serif;
+    color:  rgb(220, 40, 60);
+    background-color: lightgreen;
+}
+
+/* סבירין */
+.comment-text-area-5 {
+    font-family: "Magalith Tanach Pro",serif;
+    color:  rgb(220, 50, 60);
+    background-color: lightgreen;
+}
+
+/* ניקוד */
+.comment-text-area-6 {
+    font-family: "Magalith Tanach Pro",serif;
+    color:  rgb(220, 60, 60);
+    background-color: lightgreen;
+}
+
+/* צ׳׳ל */
+.comment-text-area-7 {
+    font-family: "Magalith Tanach Pro",serif;
+    color:  rgb(220, 70, 60);
+    background-color: lightgreen;
+}
+
+/* נ׳׳א */
+.comment-text-area-8 {
+    font-family: "Magalith Tanach Pro",serif;
+    color:  rgb(220, 80, 60);
+    background-color: lightgreen;
+}
+
+/* צורת_האות */
+.comment-text-area-9 {
+    font-family: "Magalith Tanach Pro",serif;
+    color:  rgb(220, 90, 60);
+    background-color: lightgreen;
+}
+
+/* הוראת_כתיבה */
+.comment-text-area-10 {
+    font-family: "Magalith Tanach Pro",serif;
+    color:  rgb(220, 100, 60);
+    background-color: lightgreen;
+}
+
+/* קדש */
+.comment-text-area-11 {
+    font-family: "Magalith Tanach Pro",serif;
+    color:  rgb(220, 110, 60);
+    background-color: lightgreen;
+}
+
+/* מידע */
+.comment-text-area-12 {
+    font-family: "Magalith Tanach Pro",serif;
+    color:  rgb(220, 120, 60);
+    background-color: lightgreen;
+}
+
+/* הפטרה */
+.comment-text-area-13 {
+    font-family: "Magalith Tanach Pro",serif;
+    color:  rgb(220, 130, 60);
+    background-color: lightgreen;
+}
+

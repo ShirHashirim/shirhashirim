@@ -1,1030 +1,234 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>מוסיקת המקרא לפי סדר התנ״ך | SHV Scores by Tanakh Order</title>
-  <style>
-    :root {
-      --bg: #f8f5f0;
-      --card: #ffffff;
-      --accent: #8b4513;
-      --accent-light: #c4a484;
-      --text: #2c2c2c;
-      --muted: #666;
-      --border: #e0d6c8;
-      --link: #5c3a1e;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: "Segoe UI", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      padding: 1.4rem;
-      max-width: 1050px;
-      margin: 0 auto;
-    }
-    header {
-      text-align: center;
-      margin-bottom: 2rem;
-      padding-bottom: 1.2rem;
-      border-bottom: 2px solid var(--accent-light);
-    }
-    h1 { font-size: 1.75rem; color: var(--accent); margin-bottom: 0.3rem; }
-    .subtitle { font-size: 1rem; color: var(--muted); margin-bottom: 0.5rem; }
-    .meta { font-size: 0.88rem; color: var(--muted); }
-    .section {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      margin-bottom: 1.6rem;
-      overflow: hidden;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
-    }
-    .section-header {
-      color: white;
-      padding: 0.75rem 1.2rem;
-      font-size: 1.15rem;
-      font-weight: 600;
-    }
-    .section-header.torah { background: linear-gradient(135deg, #1a4d2e, #2d6a4f); }
-    .section-header.neviim { background: linear-gradient(135deg, #3d2b1f, #6b4423); }
-    .section-header.ketuvim { background: linear-gradient(135deg, #4a2c0b, #8b5a2b); }
-    .book { border-bottom: 1px solid var(--border); }
-    .book:last-child { border-bottom: none; }
-    .book-title {
-      background: #f3ebe0;
-      padding: 0.55rem 1.2rem;
-      font-weight: 600;
-      font-size: 1.05rem;
-      color: var(--accent);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .book-title .count {
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--muted);
-      background: white;
-      padding: 0.12rem 0.5rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-    .citation {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 0.3rem 0.9rem;
-      padding: 0.45rem 1.2rem;
-      border-bottom: 1px solid #f0ebe3;
-    }
-    .citation:last-child { border-bottom: none; }
-    .citation:hover { background: #faf7f2; }
-    .ref { font-weight: 600; min-width: 10.5rem; color: #3d2b1f; }
-    .files { display: flex; flex-wrap: wrap; gap: 0.3rem; flex: 1; }
-    .file-link {
-      display: inline-block;
-      font-size: 0.8rem;
-      padding: 0.18rem 0.5rem;
-      background: #f0e6d8;
-      border: 1px solid #d9cbb8;
-      border-radius: 4px;
-      color: var(--link);
-      text-decoration: none;
-    }
-    .file-link:hover { background: var(--accent); color: white; border-color: var(--accent); }
-    .file-link.main { background: #e8d5b8; font-weight: 500; }
-    .file-link.psalm { background: #e0ebe3; border-color: #b8d0c0; }
-    .file-link.other { background: #e8e0f0; border-color: #c8b8d8; }
-    .note { font-size: 0.78rem; color: var(--muted); font-style: italic; }
-    footer {
-      text-align: center;
-      margin-top: 2rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.9rem;
-      justify-content: center;
-      margin: 1rem 0 0.3rem;
-      font-size: 0.82rem;
-    }
-    .legend span { display: inline-flex; align-items: center; gap: 0.3rem; }
-    .legend .dot { width: 11px; height: 11px; border-radius: 3px; }
-    @media (max-width: 640px) {
-      body { padding: 0.9rem; }
-      h1 { font-size: 1.4rem; }
-      .ref { min-width: 100%; margin-bottom: 0.15rem; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-en="All scores in Tanakh order" data-he="כל התווים לפי סדר התנ״ך" data-fr="Toutes les partitions dans l’ordre du Tanakh">All scores in Tanakh order</title>
+<link rel="stylesheet" href="../css/site.css">
+<script src="../script/site.js"></script>
 </head>
 <body>
-
-<header>
-  <h1>מוסיקת המקרא המפוענחת</h1>
-  <div class="subtitle">La Musique de la Bible Révélée — Suzanne Haïk-Vantoura</div>
-  <div class="meta">כל התווים לפי סדר ספרי התנ״ך · All available scores in Tanakh order</div>
-  <div class="legend">
-    <span><span class="dot" style="background:#e8d5b8"></span> Choudens / Fondation Roi David</span>
-    <span><span class="dot" style="background:#e0ebe3"></span> Psalms (individual)</span>
-    <span><span class="dot" style="background:#e8e0f0"></span> Prosodia / Psalmodia</span>
+<header class="top">
+  <a class="brand" href="../"><span class="t" lang="en" dir="ltr">Shir Hashirim</span><span class="t" lang="he" dir="rtl">שיר השירים</span><span class="t" lang="fr" dir="ltr">Shir Hashirim</span></a>
+  <div class="langs">
+    <button type="button" value="he" lang="he" aria-label="עברית">עב</button>
+    <button type="button" value="en" lang="en" aria-label="English">EN</button>
+    <button type="button" value="fr" lang="fr" aria-label="Français">FR</button>
   </div>
+  <nav class="nav">
+    <a href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg><span><span class="t" lang="en" dir="ltr">Home</span><span class="t" lang="he" dir="rtl">בית</span><span class="t" lang="fr" dir="ltr">Accueil</span></span></a>
+    <a href="../songs.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span><span class="t" lang="en" dir="ltr">Listen</span><span class="t" lang="he" dir="rtl">האזנה</span><span class="t" lang="fr" dir="ltr">Écouter</span></span></a>
+    <a href="../files/index.html" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l4 4v16H6z"/><path d="M9 11h7M9 15h7"/></svg><span><span class="t" lang="en" dir="ltr">Scores</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partitions</span></span></a>
+    <a href="../files/books.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1zM12 6v14"/></svg><span><span class="t" lang="en" dir="ltr">Study</span><span class="t" lang="he" dir="rtl">המחקר</span><span class="t" lang="fr" dir="ltr">Étude</span></span></a>
+  </nav>
 </header>
 
-<!-- TORAH -->
-<div class="section">
-  <div class="section-header torah">תורה · Torah</div>
-
-  <div class="book">
-    <div class="book-title">בראשית · Genesis <span class="count">9</span></div>
-    <div class="citation">
-      <div class="ref">Genesis 1:1–2:3 <span class="note">(Creation week – full)</span></div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-01_gen001_001.pdf">Message Biblique (excerpt)</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.1</a>
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_ge001-001.pdf">Prosodia 1:1</a>
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_ge001_001-003.pdf">Prosodia 1:1–3</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Genesis 22:1–14 <span class="note">(Binding of Isaac)</span></div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Editions Choudens/MBR - 03 Volume 3 Score.pdf">Vol. 3 · p.20</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Genesis 28:10–22 <span class="note">(Jacob’s Ladder – full)</span></div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-02_gen028_010.pdf">Message Biblique (excerpt)</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.17</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Genesis 33 <span class="note">(Jacob & Esau reconciled – full)</span></div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-03_gen033_001.pdf">Message Biblique (excerpt)</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.27</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Genesis 42 <span class="note">(Joseph recognizes his brothers)</span></div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-04_gen042_001.pdf">Message Biblique (excerpt)</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.40</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Genesis 43 <span class="note">(Joseph sees Benjamin)</span></div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-05_gen043_001.pdf">Message Biblique (excerpt)</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.59</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Genesis 44 <span class="note">(Joseph tests his brothers)</span></div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-06_gen044_001.pdf">Message Biblique (excerpt)</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.79</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Genesis 45 <span class="note">(Joseph reveals himself)</span></div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-07_gen045_001.pdf">Message Biblique (excerpt)</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.97</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="book">
-    <div class="book-title">שמות · Exodus <span class="count">11</span></div>
-    <div class="citation">
-      <div class="ref">Exodus 3:1–14 <span class="note">(Burning Bush)</span></div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Editions Choudens/MBR - 01 Volume 1 Score.pdf">Vol. 1 · p.29</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Exodus 14:15–31 <span class="note">(Crossing the Red Sea – full)</span></div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-08_exo014_015.pdf">Message Biblique (excerpt)</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.113</a>
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_ex014-015.pdf">Prosodia 14:15</a>
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_ex014_015-031.pdf">Prosodia 14:15–31</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Exodus 15:1–21 <span class="note">(Song of the Sea – full)</span></div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-09_exo015_001.pdf">Message Biblique (excerpt)</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.124</a>
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_ex015-001.pdf">Prosodia 15:1</a>
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_ex015_001-021.pdf">Prosodia 15:1–21</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Exodus 15:22</div>
-      <div class="files">
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_ex015-022.PDF">Prosodia</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Exodus 15:22–26</div>
-      <div class="files">
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_ex015_022-026.PDF">Prosodia</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Exodus 20:1–17 <span class="note">(Ten Commandments)</span></div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Editions Choudens/MBR - 02 Volume 2 Score.pdf">Vol. 2 · p.22</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Exodus 24:4</div>
-      <div class="files">
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_ex024-004a.pdf">Prosodia (a)</a>
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_ex024-004b.PDF">Prosodia (b)</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Exodus 34 <span class="note">(Divine Majesty passes before Moses – full)</span></div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-10_exo034_001.pdf">Message Biblique (excerpt)</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.133</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="book">
-    <div class="book-title">במדבר · Numbers <span class="count">3</span></div>
-    <div class="citation">
-      <div class="ref">Numbers 6:22–27 <span class="note">(Priestly Blessing)</span></div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Editions Choudens/MBR - 01 Volume 1 Score.pdf">Vol. 1 · p.16</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Numbers 15:37–41 <span class="note">(Tsitsit commandments)</span></div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-11_num015_037.pdf">Message Biblique (excerpt)</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.144</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Numbers 24:3–9 <span class="note">(Balaam’s oracle)</span></div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-12_num024_003.pdf">Message Biblique (excerpt)</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.147</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="book">
-    <div class="book-title">דברים · Deuteronomy <span class="count">3</span></div>
-    <div class="citation">
-      <div class="ref">Deuteronomy 6:4–9 <span class="note">(Shema)</span></div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Editions Choudens/MBR - 01 Volume 1 Score.pdf">Vol. 1 · p.3</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Deuteronomy 11:13–21 <span class="note">(I will give the rain…)</span></div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-13_deu011_013.pdf">Message Biblique (excerpt)</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.150</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Deuteronomy 16:2</div>
-      <div class="files">
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_de016-002.PDF">Prosodia</a>
-      </div>
-    </div>
-  </div>
+<main>
+<h1><span class="t" lang="en" dir="ltr">All scores in Tanakh order</span><span class="t" lang="he" dir="rtl">כל התווים לפי סדר התנ״ך</span><span class="t" lang="fr" dir="ltr">Toutes les partitions dans l’ordre du Tanakh</span></h1>
+<div class="legend">
+  <span><span class="dot main"></span><span dir="ltr">Choudens / Fondation Roi David</span></span>
+  <span><span class="dot psalm"></span><span><span class="t" lang="en" dir="ltr">Individual psalms</span><span class="t" lang="he" dir="rtl">מזמורים בודדים</span><span class="t" lang="fr" dir="ltr">Psaumes séparés</span></span></span>
+  <span><span class="dot other"></span><span dir="ltr">Prosodia / Psalmodia</span></span>
 </div>
+<div class="jump"><a class="torah" href="#torah"><span class="t" lang="en" dir="ltr">Torah</span><span class="t" lang="he" dir="rtl">תורה</span><span class="t" lang="fr" dir="ltr">Torah</span></a><a class="neviim" href="#neviim"><span class="t" lang="en" dir="ltr">Prophets</span><span class="t" lang="he" dir="rtl">נביאים</span><span class="t" lang="fr" dir="ltr">Prophètes</span></a><a class="ketuvim" href="#ketuvim"><span class="t" lang="en" dir="ltr">Writings</span><span class="t" lang="he" dir="rtl">כתובים</span><span class="t" lang="fr" dir="ltr">Écrits</span></a></div>
+<section class="section" id="torah">
+<h2 class="section-header torah"><span class="t" lang="en" dir="ltr">Torah</span><span class="t" lang="he" dir="rtl">תורה</span><span class="t" lang="fr" dir="ltr">Torah</span></h2>
+<details class="book">
+<summary><span class="t" lang="en" dir="ltr">Genesis</span><span class="t" lang="he" dir="rtl">בראשית</span><span class="t" lang="fr" dir="ltr">Genèse</span><span class="count">8</span></summary>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Genesis 1:1–2:3</span><span class="t" lang="he" dir="rtl">בראשית א, א–ב, ג</span><span class="t" lang="fr" dir="ltr">Genèse 1, 1–2, 3</span> <span class="note"><span class="t" lang="en" dir="ltr">Creation week – full</span><span class="t" lang="he" dir="rtl">ששת ימי בראשית, מלא</span><span class="t" lang="fr" dir="ltr">La semaine de la Création, complet</span></span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-01_gen001_001.pdf"><span class="t" lang="en" dir="ltr">Message Biblique p. 1</span><span class="t" lang="he" dir="rtl">Message Biblique עמ׳ 1</span><span class="t" lang="fr" dir="ltr">Message Biblique p. 1</span></a><a class="file-link other" href="../pdf/Scores/Other%20Scores/Prosodia/shv_ge001-001.pdf"><span dir="ltr">Prosodia 1:1</span></a><a class="file-link other" href="../pdf/Scores/Other%20Scores/Prosodia/shv_ge001_001-003.pdf"><span dir="ltr">Prosodia 1:1–3</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Genesis 22:1–14</span><span class="t" lang="he" dir="rtl">בראשית כב, א–יד</span><span class="t" lang="fr" dir="ltr">Genèse 22, 1–14</span> <span class="note"><span class="t" lang="en" dir="ltr">Binding of Isaac</span><span class="t" lang="he" dir="rtl">עקידת יצחק</span><span class="t" lang="fr" dir="ltr">Le sacrifice d’Abraham</span></span></div><div class="files"><a class="file-link main" href="Volume%203%20Score.pdf#page=34"><span class="t" lang="en" dir="ltr">Vol. 3, p. 20</span><span class="t" lang="he" dir="rtl">כרך 3, עמ׳ 20</span><span class="t" lang="fr" dir="ltr">Vol. 3, p. 20</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Genesis 28:10–22</span><span class="t" lang="he" dir="rtl">בראשית כח, י–כב</span><span class="t" lang="fr" dir="ltr">Genèse 28, 10–22</span> <span class="note"><span class="t" lang="en" dir="ltr">Jacob’s Ladder – full</span><span class="t" lang="he" dir="rtl">סולם יעקב, מלא</span><span class="t" lang="fr" dir="ltr">L’échelle de Jacob, complet</span></span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-02_gen028_010.pdf"><span class="t" lang="en" dir="ltr">Message Biblique p. 17</span><span class="t" lang="he" dir="rtl">Message Biblique עמ׳ 17</span><span class="t" lang="fr" dir="ltr">Message Biblique p. 17</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Genesis 33</span><span class="t" lang="he" dir="rtl">בראשית לג</span><span class="t" lang="fr" dir="ltr">Genèse 33</span> <span class="note"><span class="t" lang="en" dir="ltr">Jacob &amp; Esau reconciled – full</span><span class="t" lang="he" dir="rtl">פיוס יעקב ועשו, מלא</span><span class="t" lang="fr" dir="ltr">Réconciliation de Jacob et Ésaü, complet</span></span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-03_gen033_001.pdf"><span class="t" lang="en" dir="ltr">Message Biblique p. 27</span><span class="t" lang="he" dir="rtl">Message Biblique עמ׳ 27</span><span class="t" lang="fr" dir="ltr">Message Biblique p. 27</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Genesis 42</span><span class="t" lang="he" dir="rtl">בראשית מב</span><span class="t" lang="fr" dir="ltr">Genèse 42</span> <span class="note"><span class="t" lang="en" dir="ltr">Joseph recognizes his brothers</span><span class="t" lang="he" dir="rtl">יוסף מכיר את אחיו</span><span class="t" lang="fr" dir="ltr">Joseph reconnaît ses frères</span></span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-04_gen042_001.pdf"><span class="t" lang="en" dir="ltr">Message Biblique p. 40</span><span class="t" lang="he" dir="rtl">Message Biblique עמ׳ 40</span><span class="t" lang="fr" dir="ltr">Message Biblique p. 40</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Genesis 43</span><span class="t" lang="he" dir="rtl">בראשית מג</span><span class="t" lang="fr" dir="ltr">Genèse 43</span> <span class="note"><span class="t" lang="en" dir="ltr">Joseph sees Benjamin</span><span class="t" lang="he" dir="rtl">יוסף רואה את בנימין</span><span class="t" lang="fr" dir="ltr">Joseph voit Benjamin</span></span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-05_gen043_001.pdf"><span class="t" lang="en" dir="ltr">Message Biblique p. 59</span><span class="t" lang="he" dir="rtl">Message Biblique עמ׳ 59</span><span class="t" lang="fr" dir="ltr">Message Biblique p. 59</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Genesis 44</span><span class="t" lang="he" dir="rtl">בראשית מד</span><span class="t" lang="fr" dir="ltr">Genèse 44</span> <span class="note"><span class="t" lang="en" dir="ltr">Joseph tests his brothers</span><span class="t" lang="he" dir="rtl">יוסף בוחן את אחיו</span><span class="t" lang="fr" dir="ltr">Joseph met ses frères à l’épreuve</span></span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-06_gen044_001.pdf"><span class="t" lang="en" dir="ltr">Message Biblique p. 79</span><span class="t" lang="he" dir="rtl">Message Biblique עמ׳ 79</span><span class="t" lang="fr" dir="ltr">Message Biblique p. 79</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Genesis 45</span><span class="t" lang="he" dir="rtl">בראשית מה</span><span class="t" lang="fr" dir="ltr">Genèse 45</span> <span class="note"><span class="t" lang="en" dir="ltr">Joseph reveals himself</span><span class="t" lang="he" dir="rtl">יוסף מתוודע אל אחיו</span><span class="t" lang="fr" dir="ltr">Joseph se fait reconnaître</span></span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-07_gen045_001.pdf"><span class="t" lang="en" dir="ltr">Message Biblique p. 97</span><span class="t" lang="he" dir="rtl">Message Biblique עמ׳ 97</span><span class="t" lang="fr" dir="ltr">Message Biblique p. 97</span></a></div></div>
+</details>
+<details class="book">
+<summary><span class="t" lang="en" dir="ltr">Exodus</span><span class="t" lang="he" dir="rtl">שמות</span><span class="t" lang="fr" dir="ltr">Exode</span><span class="count">8</span></summary>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Exodus 3:1–14</span><span class="t" lang="he" dir="rtl">שמות ג, א–יד</span><span class="t" lang="fr" dir="ltr">Exode 3, 1–14</span> <span class="note"><span class="t" lang="en" dir="ltr">Burning Bush</span><span class="t" lang="he" dir="rtl">הסנה הבוער</span><span class="t" lang="fr" dir="ltr">Le Buisson ardent</span></span></div><div class="files"><a class="file-link main" href="Volume%201%20Score.pdf#page=43"><span class="t" lang="en" dir="ltr">Vol. 1, p. 29</span><span class="t" lang="he" dir="rtl">כרך 1, עמ׳ 29</span><span class="t" lang="fr" dir="ltr">Vol. 1, p. 29</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Exodus 14:15–31</span><span class="t" lang="he" dir="rtl">שמות יד, טו–לא</span><span class="t" lang="fr" dir="ltr">Exode 14, 15–31</span> <span class="note"><span class="t" lang="en" dir="ltr">Crossing the Red Sea – full</span><span class="t" lang="he" dir="rtl">קריעת ים סוף, מלא</span><span class="t" lang="fr" dir="ltr">La traversée de la mer Rouge, complet</span></span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-08_exo014_015.pdf"><span class="t" lang="en" dir="ltr">Message Biblique p. 113</span><span class="t" lang="he" dir="rtl">Message Biblique עמ׳ 113</span><span class="t" lang="fr" dir="ltr">Message Biblique p. 113</span></a><a class="file-link other" href="../pdf/Scores/Other%20Scores/Prosodia/shv_ex014-015.pdf"><span dir="ltr">Prosodia 14:15</span></a><a class="file-link other" href="../pdf/Scores/Other%20Scores/Prosodia/shv_ex014_015-031.pdf"><span dir="ltr">Prosodia 14:15–31</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Exodus 15:1–21</span><span class="t" lang="he" dir="rtl">שמות טו, א–כא</span><span class="t" lang="fr" dir="ltr">Exode 15, 1–21</span> <span class="note"><span class="t" lang="en" dir="ltr">Song of the Sea – full</span><span class="t" lang="he" dir="rtl">שירת הים, מלא</span><span class="t" lang="fr" dir="ltr">Le Cantique de la mer, complet</span></span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-09_exo015_001.pdf"><span class="t" lang="en" dir="ltr">Message Biblique p. 124</span><span class="t" lang="he" dir="rtl">Message Biblique עמ׳ 124</span><span class="t" lang="fr" dir="ltr">Message Biblique p. 124</span></a><a class="file-link other" href="../pdf/Scores/Other%20Scores/Prosodia/shv_ex015-001.pdf"><span dir="ltr">Prosodia 15:1</span></a><a class="file-link other" href="../pdf/Scores/Other%20Scores/Prosodia/shv_ex015_001-021.pdf"><span dir="ltr">Prosodia 15:1–21</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Exodus 15:22</span><span class="t" lang="he" dir="rtl">שמות טו, כב</span><span class="t" lang="fr" dir="ltr">Exode 15, 22</span></div><div class="files"><a class="file-link other" href="../pdf/Scores/Other%20Scores/Prosodia/shv_ex015-022.PDF"><span dir="ltr">Prosodia</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Exodus 15:22–26</span><span class="t" lang="he" dir="rtl">שמות טו, כב–כו</span><span class="t" lang="fr" dir="ltr">Exode 15, 22–26</span></div><div class="files"><a class="file-link other" href="../pdf/Scores/Other%20Scores/Prosodia/shv_ex015_022-026.PDF"><span dir="ltr">Prosodia</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Exodus 20:1–17</span><span class="t" lang="he" dir="rtl">שמות כ, א–יז</span><span class="t" lang="fr" dir="ltr">Exode 20, 1–17</span> <span class="note"><span class="t" lang="en" dir="ltr">Ten Commandments</span><span class="t" lang="he" dir="rtl">עשרת הדיברות</span><span class="t" lang="fr" dir="ltr">Les Dix Commandements</span></span></div><div class="files"><a class="file-link main" href="Volume%202%20Score.pdf#page=36"><span class="t" lang="en" dir="ltr">Vol. 2, p. 22</span><span class="t" lang="he" dir="rtl">כרך 2, עמ׳ 22</span><span class="t" lang="fr" dir="ltr">Vol. 2, p. 22</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Exodus 24:4</span><span class="t" lang="he" dir="rtl">שמות כד, ד</span><span class="t" lang="fr" dir="ltr">Exode 24, 4</span></div><div class="files"><a class="file-link other" href="../pdf/Scores/Other%20Scores/Prosodia/shv_ex024-004a.pdf"><span dir="ltr">Prosodia (a)</span></a><a class="file-link other" href="../pdf/Scores/Other%20Scores/Prosodia/shv_ex024-004b.PDF"><span dir="ltr">Prosodia (b)</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Exodus 34</span><span class="t" lang="he" dir="rtl">שמות לד</span><span class="t" lang="fr" dir="ltr">Exode 34</span> <span class="note"><span class="t" lang="en" dir="ltr">Divine Majesty passes before Moses – full</span><span class="t" lang="he" dir="rtl">מעבר השכינה לפני משה, מלא</span><span class="t" lang="fr" dir="ltr">La Majesté divine passe devant Moïse, complet</span></span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-10_exo034_001.pdf"><span class="t" lang="en" dir="ltr">Message Biblique p. 133</span><span class="t" lang="he" dir="rtl">Message Biblique עמ׳ 133</span><span class="t" lang="fr" dir="ltr">Message Biblique p. 133</span></a></div></div>
+</details>
+<details class="book">
+<summary><span class="t" lang="en" dir="ltr">Numbers</span><span class="t" lang="he" dir="rtl">במדבר</span><span class="t" lang="fr" dir="ltr">Nombres</span><span class="count">3</span></summary>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Numbers 6:22–27</span><span class="t" lang="he" dir="rtl">במדבר ו, כב–כז</span><span class="t" lang="fr" dir="ltr">Nombres 6, 22–27</span> <span class="note"><span class="t" lang="en" dir="ltr">Priestly Blessing</span><span class="t" lang="he" dir="rtl">ברכת כהנים</span><span class="t" lang="fr" dir="ltr">La bénédiction sacerdotale</span></span></div><div class="files"><a class="file-link main" href="Volume%201%20Score.pdf#page=30"><span class="t" lang="en" dir="ltr">Vol. 1, p. 16</span><span class="t" lang="he" dir="rtl">כרך 1, עמ׳ 16</span><span class="t" lang="fr" dir="ltr">Vol. 1, p. 16</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Numbers 15:37–41</span><span class="t" lang="he" dir="rtl">במדבר טו, לז–מא</span><span class="t" lang="fr" dir="ltr">Nombres 15, 37–41</span> <span class="note"><span class="t" lang="en" dir="ltr">Tsitsit commandments</span><span class="t" lang="he" dir="rtl">פרשת ציצית</span><span class="t" lang="fr" dir="ltr">Le commandement des tsitsit</span></span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-11_num015_037.pdf"><span class="t" lang="en" dir="ltr">Message Biblique p. 144</span><span class="t" lang="he" dir="rtl">Message Biblique עמ׳ 144</span><span class="t" lang="fr" dir="ltr">Message Biblique p. 144</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Numbers 24:3–9</span><span class="t" lang="he" dir="rtl">במדבר כד, ג–ט</span><span class="t" lang="fr" dir="ltr">Nombres 24, 3–9</span> <span class="note"><span class="t" lang="en" dir="ltr">Balaam’s oracle</span><span class="t" lang="he" dir="rtl">נבואת בלעם</span><span class="t" lang="fr" dir="ltr">L’oracle de Balaam</span></span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-12_num024_003.pdf"><span class="t" lang="en" dir="ltr">Message Biblique p. 147</span><span class="t" lang="he" dir="rtl">Message Biblique עמ׳ 147</span><span class="t" lang="fr" dir="ltr">Message Biblique p. 147</span></a></div></div>
+</details>
+<details class="book">
+<summary><span class="t" lang="en" dir="ltr">Deuteronomy</span><span class="t" lang="he" dir="rtl">דברים</span><span class="t" lang="fr" dir="ltr">Deutéronome</span><span class="count">3</span></summary>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Deuteronomy 6:4–9</span><span class="t" lang="he" dir="rtl">דברים ו, ד–ט</span><span class="t" lang="fr" dir="ltr">Deutéronome 6, 4–9</span> <span class="note"><span class="t" lang="en" dir="ltr">Shema</span><span class="t" lang="he" dir="rtl">שמע</span><span class="t" lang="fr" dir="ltr">Chema</span></span></div><div class="files"><a class="file-link main" href="Volume%201%20Score.pdf#page=17"><span class="t" lang="en" dir="ltr">Vol. 1, p. 3</span><span class="t" lang="he" dir="rtl">כרך 1, עמ׳ 3</span><span class="t" lang="fr" dir="ltr">Vol. 1, p. 3</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Deuteronomy 11:13–21</span><span class="t" lang="he" dir="rtl">דברים יא, יג–כא</span><span class="t" lang="fr" dir="ltr">Deutéronome 11, 13–21</span> <span class="note"><span class="t" lang="en" dir="ltr">I will give the rain…</span><span class="t" lang="he" dir="rtl">ונתתי מטר…</span><span class="t" lang="fr" dir="ltr">Je donnerai la pluie…</span></span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-13_deu011_013.pdf"><span class="t" lang="en" dir="ltr">Message Biblique p. 150</span><span class="t" lang="he" dir="rtl">Message Biblique עמ׳ 150</span><span class="t" lang="fr" dir="ltr">Message Biblique p. 150</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Deuteronomy 16:2</span><span class="t" lang="he" dir="rtl">דברים טז, ב</span><span class="t" lang="fr" dir="ltr">Deutéronome 16, 2</span></div><div class="files"><a class="file-link other" href="../pdf/Scores/Other%20Scores/Prosodia/shv_de016-002.PDF"><span dir="ltr">Prosodia</span></a></div></div>
+</details>
+</section>
+<section class="section" id="neviim">
+<h2 class="section-header neviim"><span class="t" lang="en" dir="ltr">Prophets</span><span class="t" lang="he" dir="rtl">נביאים</span><span class="t" lang="fr" dir="ltr">Prophètes</span></h2>
+<details class="book">
+<summary><span class="t" lang="en" dir="ltr">2 Samuel</span><span class="t" lang="he" dir="rtl">שמואל ב׳</span><span class="t" lang="fr" dir="ltr">2 Samuel</span><span class="count">3</span></summary>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">2 Samuel 1:19–27</span><span class="t" lang="he" dir="rtl">שמואל ב׳ א, יט–כז</span><span class="t" lang="fr" dir="ltr">2 Samuel 1, 19–27</span> <span class="note"><span class="t" lang="en" dir="ltr">David’s Dirge</span><span class="t" lang="he" dir="rtl">קינת דוד</span><span class="t" lang="fr" dir="ltr">Élégie de David</span></span></div><div class="files"><a class="file-link main" href="Volume%201%20Score.pdf#page=26"><span class="t" lang="en" dir="ltr">Vol. 1, p. 12</span><span class="t" lang="he" dir="rtl">כרך 1, עמ׳ 12</span><span class="t" lang="fr" dir="ltr">Vol. 1, p. 12</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">2 Samuel 7:1–17</span><span class="t" lang="he" dir="rtl">שמואל ב׳ ז, א–יז</span><span class="t" lang="fr" dir="ltr">2 Samuel 7, 1–17</span> <span class="note"><span class="t" lang="en" dir="ltr">A temple for the Lord</span><span class="t" lang="he" dir="rtl">בית לה׳</span><span class="t" lang="fr" dir="ltr">Un temple pour l’Éternel</span></span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-14_1sa007_001.pdf"><span class="t" lang="en" dir="ltr">Message Biblique p. 156</span><span class="t" lang="he" dir="rtl">Message Biblique עמ׳ 156</span><span class="t" lang="fr" dir="ltr">Message Biblique p. 156</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">2 Samuel 22</span><span class="t" lang="he" dir="rtl">שמואל ב׳ כב</span><span class="t" lang="fr" dir="ltr">2 Samuel 22</span> <span class="note"><span class="t" lang="en" dir="ltr">David’s Song – full</span><span class="t" lang="he" dir="rtl">שירת דוד, מלא</span><span class="t" lang="fr" dir="ltr">Le chant de David, complet</span></span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-15_2sa022_001.pdf"><span class="t" lang="en" dir="ltr">Message Biblique p. 164</span><span class="t" lang="he" dir="rtl">Message Biblique עמ׳ 164</span><span class="t" lang="fr" dir="ltr">Message Biblique p. 164</span></a></div></div>
+</details>
+<details class="book">
+<summary><span class="t" lang="en" dir="ltr">1 Kings</span><span class="t" lang="he" dir="rtl">מלכים א׳</span><span class="t" lang="fr" dir="ltr">1 Rois</span><span class="count">1</span></summary>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">1 Kings 10:1–13</span><span class="t" lang="he" dir="rtl">מלכים א׳ י, א–יג</span><span class="t" lang="fr" dir="ltr">1 Rois 10, 1–13</span> <span class="note"><span class="t" lang="en" dir="ltr">Queen of Sheba</span><span class="t" lang="he" dir="rtl">מלכת שבא</span><span class="t" lang="fr" dir="ltr">La reine de Saba</span></span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-16_1ki010_001.pdf"><span class="t" lang="en" dir="ltr">Message Biblique p. 177</span><span class="t" lang="he" dir="rtl">Message Biblique עמ׳ 177</span><span class="t" lang="fr" dir="ltr">Message Biblique p. 177</span></a></div></div>
+</details>
+<details class="book">
+<summary><span class="t" lang="en" dir="ltr">2 Kings</span><span class="t" lang="he" dir="rtl">מלכים ב׳</span><span class="t" lang="fr" dir="ltr">2 Rois</span><span class="count">1</span></summary>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">2 Kings 19:15–19</span><span class="t" lang="he" dir="rtl">מלכים ב׳ יט, טו–יט</span><span class="t" lang="fr" dir="ltr">2 Rois 19, 15–19</span> <span class="note"><span class="t" lang="en" dir="ltr">Hezekiah’s prayer</span><span class="t" lang="he" dir="rtl">תפילת חזקיהו</span><span class="t" lang="fr" dir="ltr">La prière d’Ézéchias</span></span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-17_2ki019_015.pdf"><span class="t" lang="en" dir="ltr">Message Biblique p. 185</span><span class="t" lang="he" dir="rtl">Message Biblique עמ׳ 185</span><span class="t" lang="fr" dir="ltr">Message Biblique p. 185</span></a></div></div>
+</details>
+<details class="book">
+<summary><span class="t" lang="en" dir="ltr">Isaiah</span><span class="t" lang="he" dir="rtl">ישעיהו</span><span class="t" lang="fr" dir="ltr">Isaïe</span><span class="count">11</span></summary>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Isaiah 2:1</span><span class="t" lang="he" dir="rtl">ישעיהו ב, א</span><span class="t" lang="fr" dir="ltr">Isaïe 2, 1</span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-32_isa002_001.pdf"><span dir="ltr">Message Biblique</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Isaiah 6:1</span><span class="t" lang="he" dir="rtl">ישעיהו ו, א</span><span class="t" lang="fr" dir="ltr">Isaïe 6, 1</span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-33_isa006_001.pdf"><span dir="ltr">Message Biblique</span></a><a class="file-link other" href="../pdf/Scores/Other%20Scores/Prosodia/shv_is006-001.pdf"><span dir="ltr">Prosodia</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Isaiah 11:1–9</span><span class="t" lang="he" dir="rtl">ישעיהו יא, א–ט</span><span class="t" lang="fr" dir="ltr">Isaïe 11, 1–9</span></div><div class="files"><a class="file-link main" href="Volume%202%20Score.pdf#page=19"><span class="t" lang="en" dir="ltr">Vol. 2, p. 5</span><span class="t" lang="he" dir="rtl">כרך 2, עמ׳ 5</span><span class="t" lang="fr" dir="ltr">Vol. 2, p. 5</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Isaiah 12:1</span><span class="t" lang="he" dir="rtl">ישעיהו יב, א</span><span class="t" lang="fr" dir="ltr">Isaïe 12, 1</span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-34_isa012_001.pdf"><span dir="ltr">Message Biblique</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Isaiah 35:1</span><span class="t" lang="he" dir="rtl">ישעיהו לה, א</span><span class="t" lang="fr" dir="ltr">Isaïe 35, 1</span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-35_isa035_001.pdf"><span dir="ltr">Message Biblique</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Isaiah 37:15</span><span class="t" lang="he" dir="rtl">ישעיהו לז, טו</span><span class="t" lang="fr" dir="ltr">Isaïe 37, 15</span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-36_isa037_015.pdf"><span dir="ltr">Message Biblique</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Isaiah 40:6</span><span class="t" lang="he" dir="rtl">ישעיהו מ, ו</span><span class="t" lang="fr" dir="ltr">Isaïe 40, 6</span></div><div class="files"><a class="file-link other" href="../pdf/Scores/Other%20Scores/Prosodia/shv_is040-006.PDF"><span dir="ltr">Prosodia</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Isaiah 53:1</span><span class="t" lang="he" dir="rtl">ישעיהו נג, א</span><span class="t" lang="fr" dir="ltr">Isaïe 53, 1</span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-37_isa053_001.pdf"><span dir="ltr">Message Biblique</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Isaiah 60:1</span><span class="t" lang="he" dir="rtl">ישעיהו ס, א</span><span class="t" lang="fr" dir="ltr">Isaïe 60, 1</span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-38_isa060_001.pdf"><span dir="ltr">Message Biblique</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Isaiah 60:1–6</span><span class="t" lang="he" dir="rtl">ישעיהו ס, א–ו</span><span class="t" lang="fr" dir="ltr">Isaïe 60, 1–6</span></div><div class="files"><a class="file-link main" href="Volume%203%20Score.pdf#page=28"><span class="t" lang="en" dir="ltr">Vol. 3, p. 14</span><span class="t" lang="he" dir="rtl">כרך 3, עמ׳ 14</span><span class="t" lang="fr" dir="ltr">Vol. 3, p. 14</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Isaiah 61:1</span><span class="t" lang="he" dir="rtl">ישעיהו סא, א</span><span class="t" lang="fr" dir="ltr">Isaïe 61, 1</span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-39_isa061_001.pdf"><span dir="ltr">Message Biblique</span></a><a class="file-link other" href="../pdf/Scores/Other%20Scores/Prosodia/shv_is061-001.pdf"><span dir="ltr">Prosodia</span></a></div></div>
+</details>
+<details class="book">
+<summary><span class="t" lang="en" dir="ltr">Ezekiel</span><span class="t" lang="he" dir="rtl">יחזקאל</span><span class="t" lang="fr" dir="ltr">Ézéchiel</span><span class="count">1</span></summary>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Ezekiel 37:1</span><span class="t" lang="he" dir="rtl">יחזקאל לז, א</span><span class="t" lang="fr" dir="ltr">Ézéchiel 37, 1</span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-25_eze037_001.pdf"><span dir="ltr">Message Biblique</span></a></div></div>
+</details>
+<details class="book">
+<summary><span class="t" lang="en" dir="ltr">Joel</span><span class="t" lang="he" dir="rtl">יואל</span><span class="t" lang="fr" dir="ltr">Joël</span><span class="count">1</span></summary>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Joel 1:1</span><span class="t" lang="he" dir="rtl">יואל א, א</span><span class="t" lang="fr" dir="ltr">Joël 1, 1</span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-27_joe001_001.pdf"><span dir="ltr">Message Biblique</span></a></div></div>
+</details>
+<details class="book">
+<summary><span class="t" lang="en" dir="ltr">Amos</span><span class="t" lang="he" dir="rtl">עמוס</span><span class="t" lang="fr" dir="ltr">Amos</span><span class="count">1</span></summary>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Amos 1:1–9</span><span class="t" lang="he" dir="rtl">עמוס א, א–ט</span><span class="t" lang="fr" dir="ltr">Amos 1, 1–9</span></div><div class="files"><a class="file-link main" href="Volume%203%20Score.pdf#page=47"><span class="t" lang="en" dir="ltr">Vol. 3, p. 33</span><span class="t" lang="he" dir="rtl">כרך 3, עמ׳ 33</span><span class="t" lang="fr" dir="ltr">Vol. 3, p. 33</span></a></div></div>
+</details>
+<details class="book">
+<summary><span class="t" lang="en" dir="ltr">Jonah</span><span class="t" lang="he" dir="rtl">יונה</span><span class="t" lang="fr" dir="ltr">Jonas</span><span class="count">4</span></summary>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Jonah 1:1</span><span class="t" lang="he" dir="rtl">יונה א, א</span><span class="t" lang="fr" dir="ltr">Jonas 1, 1</span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-28_jon001_001.pdf"><span dir="ltr">Message Biblique</span></a><a class="file-link other" href="../pdf/Scores/Other%20Scores/Prosodia/shv_jo001-001.pdf"><span dir="ltr">Prosodia</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Jonah 2:1</span><span class="t" lang="he" dir="rtl">יונה ב, א</span><span class="t" lang="fr" dir="ltr">Jonas 2, 1</span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-29_jon002_001.pdf"><span dir="ltr">Message Biblique</span></a><a class="file-link other" href="../pdf/Scores/Other%20Scores/Prosodia/shv_jo002-001.pdf"><span dir="ltr">Prosodia</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Jonah 3:1</span><span class="t" lang="he" dir="rtl">יונה ג, א</span><span class="t" lang="fr" dir="ltr">Jonas 3, 1</span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-30_jon003_001.pdf"><span dir="ltr">Message Biblique</span></a><a class="file-link other" href="../pdf/Scores/Other%20Scores/Prosodia/shv_jo003-001.pdf"><span dir="ltr">Prosodia</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Jonah 4:1</span><span class="t" lang="he" dir="rtl">יונה ד, א</span><span class="t" lang="fr" dir="ltr">Jonas 4, 1</span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-31_jon004_001.pdf"><span dir="ltr">Message Biblique</span></a><a class="file-link other" href="../pdf/Scores/Other%20Scores/Prosodia/shv_jo004-001.pdf"><span dir="ltr">Prosodia</span></a></div></div>
+</details>
+<details class="book">
+<summary><span class="t" lang="en" dir="ltr">Micah</span><span class="t" lang="he" dir="rtl">מיכה</span><span class="t" lang="fr" dir="ltr">Michée</span><span class="count">2</span></summary>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Micah 1:1</span><span class="t" lang="he" dir="rtl">מיכה א, א</span><span class="t" lang="fr" dir="ltr">Michée 1, 1</span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-40_mic001_001.pdf"><span dir="ltr">Message Biblique</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Micah 4:1</span><span class="t" lang="he" dir="rtl">מיכה ד, א</span><span class="t" lang="fr" dir="ltr">Michée 4, 1</span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-41_mic004_001.pdf"><span dir="ltr">Message Biblique</span></a></div></div>
+</details>
+<details class="book">
+<summary><span class="t" lang="en" dir="ltr">Zechariah</span><span class="t" lang="he" dir="rtl">זכריה</span><span class="t" lang="fr" dir="ltr">Zacharie</span><span class="count">1</span></summary>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Zechariah 1:1</span><span class="t" lang="he" dir="rtl">זכריה א, א</span><span class="t" lang="fr" dir="ltr">Zacharie 1, 1</span></div><div class="files"><a class="file-link other" href="../pdf/Scores/Other%20Scores/Prosodia/shv_ze001-001.pdf"><span dir="ltr">Prosodia</span></a></div></div>
+</details>
+</section>
+<section class="section" id="ketuvim">
+<h2 class="section-header ketuvim"><span class="t" lang="en" dir="ltr">Writings</span><span class="t" lang="he" dir="rtl">כתובים</span><span class="t" lang="fr" dir="ltr">Écrits</span></h2>
+<details class="book">
+<summary><span class="t" lang="en" dir="ltr">Psalms</span><span class="t" lang="he" dir="rtl">תהילים</span><span class="t" lang="fr" dir="ltr">Psaumes</span><span class="count"><span class="t" lang="en" dir="ltr">150 + selections</span><span class="t" lang="he" dir="rtl">150 + מבחר</span><span class="t" lang="fr" dir="ltr">150 + sélections</span></span></summary>
+<div class="citation"><details><summary><span class="t" lang="en" dir="ltr">All 150 psalms, by number</span><span class="t" lang="he" dir="rtl">כל 150 המזמורים, לפי מספר</span><span class="t" lang="fr" dir="ltr">Les 150 psaumes, par numéro</span></summary><div class="numbers"><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm001.pdf">1</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm002.pdf">2</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm003.pdf">3</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm004.pdf">4</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm005.pdf">5</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm006.pdf">6</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm007.pdf">7</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm008.pdf">8</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm009.pdf">9</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm010.pdf">10</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm011.pdf">11</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm012.pdf">12</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm013.pdf">13</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm014.pdf">14</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm015.pdf">15</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm016.pdf">16</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm017.pdf">17</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm018.pdf">18</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm019.pdf">19</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm020.pdf">20</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm021.pdf">21</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm022.pdf">22</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm023.pdf">23</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm024.pdf">24</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm025.pdf">25</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm026.pdf">26</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm027.pdf">27</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm028.pdf">28</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm029.pdf">29</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm030.pdf">30</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm031.pdf">31</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm032.pdf">32</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm033.pdf">33</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm034.pdf">34</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm035.pdf">35</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm036.pdf">36</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm037.pdf">37</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm038.pdf">38</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm039.pdf">39</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm040.pdf">40</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm041.pdf">41</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm042.pdf">42</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm043.pdf">43</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm044.pdf">44</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm045.pdf">45</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm046.pdf">46</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm047.pdf">47</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm048.pdf">48</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm049.pdf">49</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm050.pdf">50</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm051.pdf">51</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm052.pdf">52</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm053.pdf">53</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm054.pdf">54</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm055.pdf">55</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm056.pdf">56</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm057.pdf">57</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm058.pdf">58</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm059.pdf">59</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm060.pdf">60</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm061.pdf">61</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm062.pdf">62</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm063.pdf">63</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm064.pdf">64</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm065.pdf">65</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm066.pdf">66</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm067.pdf">67</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm068.pdf">68</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm069.pdf">69</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm070.pdf">70</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm071.pdf">71</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm072.pdf">72</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm073.pdf">73</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm074.pdf">74</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm075.pdf">75</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm076.pdf">76</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm077.pdf">77</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm078.pdf">78</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm079.pdf">79</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm080.pdf">80</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm081.pdf">81</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm082.pdf">82</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm083.pdf">83</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm084.pdf">84</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm085.pdf">85</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm086.pdf">86</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm087.pdf">87</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm088.pdf">88</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm089.pdf">89</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm090.pdf">90</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm091.pdf">91</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm092.pdf">92</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm093.pdf">93</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm094.pdf">94</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm095.pdf">95</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm096.pdf">96</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm097.pdf">97</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm098.pdf">98</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm099.pdf">99</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm100.pdf">100</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm101.pdf">101</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm102.pdf">102</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm103.pdf">103</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm104.pdf">104</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm105.pdf">105</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm106.pdf">106</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm107.pdf">107</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm108.pdf">108</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm109.pdf">109</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm110.pdf">110</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm111.pdf">111</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm112.pdf">112</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm113.pdf">113</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm114.pdf">114</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm115.pdf">115</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm116.pdf">116</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm117.pdf">117</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm118.pdf">118</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm119.pdf">119</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm120.pdf">120</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm121.pdf">121</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm122.pdf">122</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm123.pdf">123</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm124.pdf">124</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm125.pdf">125</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm126.pdf">126</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm127.pdf">127</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm128.pdf">128</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm129.pdf">129</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm130.pdf">130</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm131.pdf">131</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm132.pdf">132</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm133.pdf">133</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm134.pdf">134</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm135.pdf">135</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm136.pdf">136</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm137.pdf">137</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm138.pdf">138</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm139.pdf">139</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm140.pdf">140</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm141.pdf">141</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm142.pdf">142</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm143.pdf">143</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm144.pdf">144</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm145.pdf">145</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm146.pdf">146</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm147.pdf">147</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm148.pdf">148</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm149.pdf">149</a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm150.pdf">150</a></div></details></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 1</span><span class="t" lang="he" dir="rtl">תהילים א</span><span class="t" lang="fr" dir="ltr">Psaume 1</span></div><div class="files"><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm001.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 3</span><span class="t" lang="he" dir="rtl">תהילים ג</span><span class="t" lang="fr" dir="ltr">Psaume 3</span></div><div class="files"><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm003.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 6</span><span class="t" lang="he" dir="rtl">תהילים ו</span><span class="t" lang="fr" dir="ltr">Psaume 6</span></div><div class="files"><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm006.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 7</span><span class="t" lang="he" dir="rtl">תהילים ז</span><span class="t" lang="fr" dir="ltr">Psaume 7</span></div><div class="files"><a class="file-link other" href="../pdf/Scores/Other%20Scores/Psalmodia/shv_ps007-001.pdf"><span dir="ltr">Psalmodia</span></a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm007.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 8</span><span class="t" lang="he" dir="rtl">תהילים ח</span><span class="t" lang="fr" dir="ltr">Psaume 8</span></div><div class="files"><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm008.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 13</span><span class="t" lang="he" dir="rtl">תהילים יג</span><span class="t" lang="fr" dir="ltr">Psaume 13</span></div><div class="files"><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm013.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 16</span><span class="t" lang="he" dir="rtl">תהילים טז</span><span class="t" lang="fr" dir="ltr">Psaume 16</span></div><div class="files"><a class="file-link other" href="../pdf/Scores/Other%20Scores/Psalmodia/shv_ps016_001b.pdf"><span dir="ltr">Psalmodia</span></a><a class="file-link other" href="../pdf/Scores/Other%20Scores/Psalmodia/shv_ps016_1999ed.pdf"><span class="t" lang="en" dir="ltr">1999 ed.</span><span class="t" lang="he" dir="rtl">מהדורת 1999</span><span class="t" lang="fr" dir="ltr">éd. 1999</span></a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm016.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 19</span><span class="t" lang="he" dir="rtl">תהילים יט</span><span class="t" lang="fr" dir="ltr">Psaume 19</span></div><div class="files"><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm019.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 22</span><span class="t" lang="he" dir="rtl">תהילים כב</span><span class="t" lang="fr" dir="ltr">Psaume 22</span></div><div class="files"><a class="file-link other" href="../pdf/Scores/Other%20Scores/Psalmodia/shv_ps022-001.pdf"><span dir="ltr">Psalmodia</span></a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm022.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 23</span><span class="t" lang="he" dir="rtl">תהילים כג</span><span class="t" lang="fr" dir="ltr">Psaume 23</span></div><div class="files"><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm023.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 24</span><span class="t" lang="he" dir="rtl">תהילים כד</span><span class="t" lang="fr" dir="ltr">Psaume 24</span></div><div class="files"><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm024.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 27</span><span class="t" lang="he" dir="rtl">תהילים כז</span><span class="t" lang="fr" dir="ltr">Psaume 27</span></div><div class="files"><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm027.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 29</span><span class="t" lang="he" dir="rtl">תהילים כט</span><span class="t" lang="fr" dir="ltr">Psaume 29</span></div><div class="files"><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm029.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 34</span><span class="t" lang="he" dir="rtl">תהילים לד</span><span class="t" lang="fr" dir="ltr">Psaume 34</span></div><div class="files"><a class="file-link other" href="../pdf/Scores/Other%20Scores/Psalmodia/shv_ps034-001.pdf"><span dir="ltr">Psalmodia</span></a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm034.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 37</span><span class="t" lang="he" dir="rtl">תהילים לז</span><span class="t" lang="fr" dir="ltr">Psaume 37</span></div><div class="files"><a class="file-link other" href="../pdf/Scores/Other%20Scores/Psalmodia/shv_ps037-001.pdf"><span dir="ltr">Psalmodia</span></a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm037.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 40</span><span class="t" lang="he" dir="rtl">תהילים מ</span><span class="t" lang="fr" dir="ltr">Psaume 40</span></div><div class="files"><a class="file-link other" href="../pdf/Scores/Other%20Scores/Psalmodia/shv_ps040-001.pdf"><span dir="ltr">Psalmodia</span></a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm040.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 42</span><span class="t" lang="he" dir="rtl">תהילים מב</span><span class="t" lang="fr" dir="ltr">Psaume 42</span></div><div class="files"><a class="file-link other" href="../pdf/Scores/Other%20Scores/Psalmodia/shv_ps042-001.pdf"><span dir="ltr">Psalmodia</span></a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm042.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 43</span><span class="t" lang="he" dir="rtl">תהילים מג</span><span class="t" lang="fr" dir="ltr">Psaume 43</span></div><div class="files"><a class="file-link other" href="../pdf/Scores/Other%20Scores/Psalmodia/shv_ps043-001.pdf"><span dir="ltr">Psalmodia</span></a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm043.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 52</span><span class="t" lang="he" dir="rtl">תהילים נב</span><span class="t" lang="fr" dir="ltr">Psaume 52</span></div><div class="files"><a class="file-link other" href="../pdf/Scores/Other%20Scores/Psalmodia/shv_ps052-001.pdf"><span dir="ltr">Psalmodia</span></a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm052.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 62</span><span class="t" lang="he" dir="rtl">תהילים סב</span><span class="t" lang="fr" dir="ltr">Psaume 62</span></div><div class="files"><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm062.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 67</span><span class="t" lang="he" dir="rtl">תהילים סז</span><span class="t" lang="fr" dir="ltr">Psaume 67</span></div><div class="files"><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm067.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 70</span><span class="t" lang="he" dir="rtl">תהילים ע</span><span class="t" lang="fr" dir="ltr">Psaume 70</span></div><div class="files"><a class="file-link other" href="../pdf/Scores/Other%20Scores/Psalmodia/shv_ps070-001.pdf"><span dir="ltr">Psalmodia</span></a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2001%20Les%20150%20Psaumes%20Tome%201/psalm070.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 93</span><span class="t" lang="he" dir="rtl">תהילים צג</span><span class="t" lang="fr" dir="ltr">Psaume 93</span></div><div class="files"><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm093.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 96</span><span class="t" lang="he" dir="rtl">תהילים צו</span><span class="t" lang="fr" dir="ltr">Psaume 96</span></div><div class="files"><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm096.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 98</span><span class="t" lang="he" dir="rtl">תהילים צח</span><span class="t" lang="fr" dir="ltr">Psaume 98</span></div><div class="files"><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm098.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 100</span><span class="t" lang="he" dir="rtl">תהילים ק</span><span class="t" lang="fr" dir="ltr">Psaume 100</span></div><div class="files"><a class="file-link other" href="../pdf/Scores/Other%20Scores/Psalmodia/shv_pss100_01.pdf"><span dir="ltr">Psalmodia 1</span></a><a class="file-link other" href="../pdf/Scores/Other%20Scores/Psalmodia/shv_pss100_02.pdf"><span dir="ltr">Psalmodia 2</span></a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm100.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 113</span><span class="t" lang="he" dir="rtl">תהילים קיג</span><span class="t" lang="fr" dir="ltr">Psaume 113</span></div><div class="files"><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm113.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 117</span><span class="t" lang="he" dir="rtl">תהילים קיז</span><span class="t" lang="fr" dir="ltr">Psaume 117</span></div><div class="files"><a class="file-link other" href="../pdf/Scores/Other%20Scores/Psalmodia/shv_ps117-001.pdf"><span dir="ltr">Psalmodia</span></a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm117.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 121</span><span class="t" lang="he" dir="rtl">תהילים קכא</span><span class="t" lang="fr" dir="ltr">Psaume 121</span></div><div class="files"><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm121.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 122</span><span class="t" lang="he" dir="rtl">תהילים קכב</span><span class="t" lang="fr" dir="ltr">Psaume 122</span></div><div class="files"><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm122.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 123</span><span class="t" lang="he" dir="rtl">תהילים קכג</span><span class="t" lang="fr" dir="ltr">Psaume 123</span></div><div class="files"><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm123.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 130</span><span class="t" lang="he" dir="rtl">תהילים קל</span><span class="t" lang="fr" dir="ltr">Psaume 130</span></div><div class="files"><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm130.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 131</span><span class="t" lang="he" dir="rtl">תהילים קלא</span><span class="t" lang="fr" dir="ltr">Psaume 131</span></div><div class="files"><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm131.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 133</span><span class="t" lang="he" dir="rtl">תהילים קלג</span><span class="t" lang="fr" dir="ltr">Psaume 133</span></div><div class="files"><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm133.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 137</span><span class="t" lang="he" dir="rtl">תהילים קלז</span><span class="t" lang="fr" dir="ltr">Psaume 137</span></div><div class="files"><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm137.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 138</span><span class="t" lang="he" dir="rtl">תהילים קלח</span><span class="t" lang="fr" dir="ltr">Psaume 138</span></div><div class="files"><a class="file-link other" href="../pdf/Scores/Other%20Scores/Psalmodia/shv_ps138-001.pdf"><span dir="ltr">Psalmodia</span></a><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm138.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 148</span><span class="t" lang="he" dir="rtl">תהילים קמח</span><span class="t" lang="fr" dir="ltr">Psaume 148</span></div><div class="files"><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm148.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Psalm 150</span><span class="t" lang="he" dir="rtl">תהילים קנ</span><span class="t" lang="fr" dir="ltr">Psaume 150</span></div><div class="files"><a class="file-link psalm" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2002%20Les%20150%20Psaumes%20Tome%202/psalm150.pdf"><span class="t" lang="en" dir="ltr">Score</span><span class="t" lang="he" dir="rtl">תווים</span><span class="t" lang="fr" dir="ltr">Partition</span></a></div></div>
+</details>
+<details class="book">
+<summary><span class="t" lang="en" dir="ltr">Song of Songs</span><span class="t" lang="he" dir="rtl">שיר השירים</span><span class="t" lang="fr" dir="ltr">Cantique des cantiques</span><span class="count">2</span></summary>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Song of Songs 1:1–4</span><span class="t" lang="he" dir="rtl">שיר השירים א, א–ד</span><span class="t" lang="fr" dir="ltr">Cantique des cantiques 1, 1–4</span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Editions%20Choudens/Sos1v1-4.pdf"><span class="t" lang="en" dir="ltr">Song of Songs 1:1–4</span><span class="t" lang="he" dir="rtl">שיר השירים א, א–ד</span><span class="t" lang="fr" dir="ltr">Cantique des cantiques 1, 1–4</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Song of Songs (complete)</span><span class="t" lang="he" dir="rtl">שיר השירים (מלא)</span><span class="t" lang="fr" dir="ltr">Cantique des cantiques (complet)</span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Editions%20Choudens/MBR%20-%2004%20Song%20of%20Songs%20Score.pdf"><span class="t" lang="en" dir="ltr">Full score</span><span class="t" lang="he" dir="rtl">כל התווים</span><span class="t" lang="fr" dir="ltr">Partition complète</span></a></div></div>
+</details>
+<details class="book group">
+<summary><span class="t" lang="en" dir="ltr">Other Writings</span><span class="t" lang="he" dir="rtl">שאר הכתובים</span><span class="t" lang="fr" dir="ltr">Autres Écrits</span><span class="count">9</span></summary>
+<details class="book">
+<summary><span class="t" lang="en" dir="ltr">Proverbs</span><span class="t" lang="he" dir="rtl">משלי</span><span class="t" lang="fr" dir="ltr">Proverbes</span><span class="count">3</span></summary>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Proverbs 31:1</span><span class="t" lang="he" dir="rtl">משלי לא, א</span><span class="t" lang="fr" dir="ltr">Proverbes 31, 1</span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-23_pro031_001.pdf"><span dir="ltr">Message Biblique</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Proverbs 31:10</span><span class="t" lang="he" dir="rtl">משלי לא, י</span><span class="t" lang="fr" dir="ltr">Proverbes 31, 10</span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-24_pro031_010.pdf"><span dir="ltr">Message Biblique</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Proverbs 31 (1999 ed.)</span><span class="t" lang="he" dir="rtl">משלי לא (מהדורת 1999)</span><span class="t" lang="fr" dir="ltr">Proverbes 31 (éd. 1999)</span></div><div class="files"><a class="file-link other" href="../pdf/Scores/Other%20Scores/Psalmodia/shv_pr031_1999ed.pdf"><span dir="ltr">Psalmodia</span></a></div></div>
+</details>
+<details class="book">
+<summary><span class="t" lang="en" dir="ltr">Ruth</span><span class="t" lang="he" dir="rtl">רות</span><span class="t" lang="fr" dir="ltr">Ruth</span><span class="count">2</span></summary>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Ruth (complete)</span><span class="t" lang="he" dir="rtl">רות (מלא)</span><span class="t" lang="fr" dir="ltr">Ruth (complet)</span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2003%20Quatre%20Meghilot/06_ruth001.pdf"><span class="t" lang="en" dir="ltr">Ch. 1</span><span class="t" lang="he" dir="rtl">פרק א</span><span class="t" lang="fr" dir="ltr">Ch. 1</span></a><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2003%20Quatre%20Meghilot/06_ruth002.pdf"><span class="t" lang="en" dir="ltr">Ch. 2</span><span class="t" lang="he" dir="rtl">פרק ב</span><span class="t" lang="fr" dir="ltr">Ch. 2</span></a><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2003%20Quatre%20Meghilot/06_ruth003.pdf"><span class="t" lang="en" dir="ltr">Ch. 3</span><span class="t" lang="he" dir="rtl">פרק ג</span><span class="t" lang="fr" dir="ltr">Ch. 3</span></a><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2003%20Quatre%20Meghilot/06_ruth004.pdf"><span class="t" lang="en" dir="ltr">Ch. 4</span><span class="t" lang="he" dir="rtl">פרק ד</span><span class="t" lang="fr" dir="ltr">Ch. 4</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Ruth 1:1</span><span class="t" lang="he" dir="rtl">רות א, א</span><span class="t" lang="fr" dir="ltr">Ruth 1, 1</span></div><div class="files"><a class="file-link other" href="../pdf/Scores/Other%20Scores/Prosodia/shv_ru001-001.pdf"><span dir="ltr">Prosodia</span></a></div></div>
+</details>
+<details class="book">
+<summary><span class="t" lang="en" dir="ltr">Lamentations</span><span class="t" lang="he" dir="rtl">איכה</span><span class="t" lang="fr" dir="ltr">Lamentations</span><span class="count">2</span></summary>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Lamentations 1:1–2</span><span class="t" lang="he" dir="rtl">איכה א, א–ב</span><span class="t" lang="fr" dir="ltr">Lamentations 1, 1–2</span></div><div class="files"></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Lamentations (complete)</span><span class="t" lang="he" dir="rtl">איכה (מלא)</span><span class="t" lang="fr" dir="ltr">Lamentations (complet)</span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2003%20Quatre%20Meghilot/05_lamentations001.pdf"><span class="t" lang="en" dir="ltr">Ch. 1</span><span class="t" lang="he" dir="rtl">פרק א</span><span class="t" lang="fr" dir="ltr">Ch. 1</span></a><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2003%20Quatre%20Meghilot/05_lamentations002.pdf"><span class="t" lang="en" dir="ltr">Ch. 2</span><span class="t" lang="he" dir="rtl">פרק ב</span><span class="t" lang="fr" dir="ltr">Ch. 2</span></a><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2003%20Quatre%20Meghilot/05_lamentations003.pdf"><span class="t" lang="en" dir="ltr">Ch. 3</span><span class="t" lang="he" dir="rtl">פרק ג</span><span class="t" lang="fr" dir="ltr">Ch. 3</span></a><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2003%20Quatre%20Meghilot/05_lamentations004.pdf"><span class="t" lang="en" dir="ltr">Ch. 4</span><span class="t" lang="he" dir="rtl">פרק ד</span><span class="t" lang="fr" dir="ltr">Ch. 4</span></a><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2003%20Quatre%20Meghilot/05_lamentations005.pdf"><span class="t" lang="en" dir="ltr">Ch. 5</span><span class="t" lang="he" dir="rtl">פרק ה</span><span class="t" lang="fr" dir="ltr">Ch. 5</span></a></div></div>
+</details>
+<details class="book">
+<summary><span class="t" lang="en" dir="ltr">Ecclesiastes</span><span class="t" lang="he" dir="rtl">קהלת</span><span class="t" lang="fr" dir="ltr">Ecclésiaste</span><span class="count">2</span></summary>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Ecclesiastes 1:1–9</span><span class="t" lang="he" dir="rtl">קהלת א, א–ט</span><span class="t" lang="fr" dir="ltr">Ecclésiaste 1, 1–9</span></div><div class="files"></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Ecclesiastes (complete)</span><span class="t" lang="he" dir="rtl">קהלת (מלא)</span><span class="t" lang="fr" dir="ltr">Ecclésiaste (complet)</span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2003%20Quatre%20Meghilot/04_ecclesiastes001.pdf"><span class="t" lang="en" dir="ltr">Ch. 1</span><span class="t" lang="he" dir="rtl">פרק א</span><span class="t" lang="fr" dir="ltr">Ch. 1</span></a><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2003%20Quatre%20Meghilot/04_ecclesiastes002.pdf"><span class="t" lang="en" dir="ltr">Ch. 2</span><span class="t" lang="he" dir="rtl">פרק ב</span><span class="t" lang="fr" dir="ltr">Ch. 2</span></a><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2003%20Quatre%20Meghilot/04_ecclesiastes003.pdf"><span class="t" lang="en" dir="ltr">Ch. 3</span><span class="t" lang="he" dir="rtl">פרק ג</span><span class="t" lang="fr" dir="ltr">Ch. 3</span></a><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2003%20Quatre%20Meghilot/04_ecclesiastes004.pdf"><span class="t" lang="en" dir="ltr">Ch. 4</span><span class="t" lang="he" dir="rtl">פרק ד</span><span class="t" lang="fr" dir="ltr">Ch. 4</span></a><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2003%20Quatre%20Meghilot/04_ecclesiastes005.pdf"><span class="t" lang="en" dir="ltr">Ch. 5</span><span class="t" lang="he" dir="rtl">פרק ה</span><span class="t" lang="fr" dir="ltr">Ch. 5</span></a><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2003%20Quatre%20Meghilot/04_ecclesiastes006.pdf"><span class="t" lang="en" dir="ltr">Ch. 6</span><span class="t" lang="he" dir="rtl">פרק ו</span><span class="t" lang="fr" dir="ltr">Ch. 6</span></a><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2003%20Quatre%20Meghilot/04_ecclesiastes007.pdf"><span class="t" lang="en" dir="ltr">Ch. 7</span><span class="t" lang="he" dir="rtl">פרק ז</span><span class="t" lang="fr" dir="ltr">Ch. 7</span></a><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2003%20Quatre%20Meghilot/04_ecclesiastes008.pdf"><span class="t" lang="en" dir="ltr">Ch. 8</span><span class="t" lang="he" dir="rtl">פרק ח</span><span class="t" lang="fr" dir="ltr">Ch. 8</span></a><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2003%20Quatre%20Meghilot/04_ecclesiastes009.pdf"><span class="t" lang="en" dir="ltr">Ch. 9</span><span class="t" lang="he" dir="rtl">פרק ט</span><span class="t" lang="fr" dir="ltr">Ch. 9</span></a><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2003%20Quatre%20Meghilot/04_ecclesiastes010.pdf"><span class="t" lang="en" dir="ltr">Ch. 10</span><span class="t" lang="he" dir="rtl">פרק י</span><span class="t" lang="fr" dir="ltr">Ch. 10</span></a><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2003%20Quatre%20Meghilot/04_ecclesiastes011.pdf"><span class="t" lang="en" dir="ltr">Ch. 11</span><span class="t" lang="he" dir="rtl">פרק יא</span><span class="t" lang="fr" dir="ltr">Ch. 11</span></a><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2003%20Quatre%20Meghilot/04_ecclesiastes012.pdf"><span class="t" lang="en" dir="ltr">Ch. 12</span><span class="t" lang="he" dir="rtl">פרק יב</span><span class="t" lang="fr" dir="ltr">Ch. 12</span></a></div></div>
+</details>
+<details class="book">
+<summary><span class="t" lang="en" dir="ltr">Esther</span><span class="t" lang="he" dir="rtl">אסתר</span><span class="t" lang="fr" dir="ltr">Esther</span><span class="count">2</span></summary>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Esther 5:1–3</span><span class="t" lang="he" dir="rtl">אסתר ה, א–ג</span><span class="t" lang="fr" dir="ltr">Esther 5, 1–3</span></div><div class="files"></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Esther (complete)</span><span class="t" lang="he" dir="rtl">אסתר (מלא)</span><span class="t" lang="fr" dir="ltr">Esther (complet)</span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2003%20Quatre%20Meghilot/03_esther001.pdf"><span class="t" lang="en" dir="ltr">Ch. 1</span><span class="t" lang="he" dir="rtl">פרק א</span><span class="t" lang="fr" dir="ltr">Ch. 1</span></a><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2003%20Quatre%20Meghilot/03_esther002.pdf"><span class="t" lang="en" dir="ltr">Ch. 2</span><span class="t" lang="he" dir="rtl">פרק ב</span><span class="t" lang="fr" dir="ltr">Ch. 2</span></a><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2003%20Quatre%20Meghilot/03_esther003.pdf"><span class="t" lang="en" dir="ltr">Ch. 3</span><span class="t" lang="he" dir="rtl">פרק ג</span><span class="t" lang="fr" dir="ltr">Ch. 3</span></a><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2003%20Quatre%20Meghilot/03_esther004.pdf"><span class="t" lang="en" dir="ltr">Ch. 4</span><span class="t" lang="he" dir="rtl">פרק ד</span><span class="t" lang="fr" dir="ltr">Ch. 4</span></a><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2003%20Quatre%20Meghilot/03_esther005.pdf"><span class="t" lang="en" dir="ltr">Ch. 5</span><span class="t" lang="he" dir="rtl">פרק ה</span><span class="t" lang="fr" dir="ltr">Ch. 5</span></a><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2003%20Quatre%20Meghilot/03_esther006.pdf"><span class="t" lang="en" dir="ltr">Ch. 6</span><span class="t" lang="he" dir="rtl">פרק ו</span><span class="t" lang="fr" dir="ltr">Ch. 6</span></a><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2003%20Quatre%20Meghilot/03_esther007.pdf"><span class="t" lang="en" dir="ltr">Ch. 7</span><span class="t" lang="he" dir="rtl">פרק ז</span><span class="t" lang="fr" dir="ltr">Ch. 7</span></a><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2003%20Quatre%20Meghilot/03_esther008.pdf"><span class="t" lang="en" dir="ltr">Ch. 8</span><span class="t" lang="he" dir="rtl">פרק ח</span><span class="t" lang="fr" dir="ltr">Ch. 8</span></a><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2003%20Quatre%20Meghilot/03_esther009.pdf"><span class="t" lang="en" dir="ltr">Ch. 9</span><span class="t" lang="he" dir="rtl">פרק ט</span><span class="t" lang="fr" dir="ltr">Ch. 9</span></a><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2003%20Quatre%20Meghilot/03_esther010.pdf"><span class="t" lang="en" dir="ltr">Ch. 10</span><span class="t" lang="he" dir="rtl">פרק י</span><span class="t" lang="fr" dir="ltr">Ch. 10</span></a></div></div>
+</details>
+<details class="book">
+<summary><span class="t" lang="en" dir="ltr">Ezra</span><span class="t" lang="he" dir="rtl">עזרא</span><span class="t" lang="fr" dir="ltr">Esdras</span><span class="count">1</span></summary>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Ezra 3:1</span><span class="t" lang="he" dir="rtl">עזרא ג, א</span><span class="t" lang="fr" dir="ltr">Esdras 3, 1</span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-26_ezr003_001.pdf"><span dir="ltr">Message Biblique</span></a></div></div>
+</details>
+<details class="book">
+<summary><span class="t" lang="en" dir="ltr">Nehemiah</span><span class="t" lang="he" dir="rtl">נחמיה</span><span class="t" lang="fr" dir="ltr">Néhémie</span><span class="count">2</span></summary>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Nehemiah 1:1</span><span class="t" lang="he" dir="rtl">נחמיה א, א</span><span class="t" lang="fr" dir="ltr">Néhémie 1, 1</span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-42_neh001_001.pdf"><span dir="ltr">Message Biblique</span></a><a class="file-link other" href="../pdf/Scores/Other%20Scores/Prosodia/shv_ne001_1999ed.pdf"><span dir="ltr">Prosodia 1999</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">Nehemiah 12</span><span class="t" lang="he" dir="rtl">נחמיה יב</span><span class="t" lang="fr" dir="ltr">Néhémie 12</span> <span class="note"><span class="t" lang="en" dir="ltr">Dedication of the wall of Jerusalem</span><span class="t" lang="he" dir="rtl">חנוכת חומת ירושלים</span><span class="t" lang="fr" dir="ltr">Dédicace de la muraille de Jérusalem</span></span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-43_neh012_027.pdf"><span class="t" lang="en" dir="ltr">Message Biblique p. 349</span><span class="t" lang="he" dir="rtl">Message Biblique עמ׳ 349</span><span class="t" lang="fr" dir="ltr">Message Biblique p. 349</span></a></div></div>
+</details>
+<details class="book">
+<summary><span class="t" lang="en" dir="ltr">1 Chronicles</span><span class="t" lang="he" dir="rtl">דברי הימים א׳</span><span class="t" lang="fr" dir="ltr">1 Chroniques</span><span class="count">4</span></summary>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">1 Chronicles 15:14–29</span><span class="t" lang="he" dir="rtl">דברי הימים א׳ טו, יד–כט</span><span class="t" lang="fr" dir="ltr">1 Chroniques 15, 14–29</span> <span class="note"><span class="t" lang="en" dir="ltr">Transfer of the Ark</span><span class="t" lang="he" dir="rtl">העלאת הארון</span><span class="t" lang="fr" dir="ltr">Transfert de l’Arche</span></span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-18_1ch015_014.pdf"><span class="t" lang="en" dir="ltr">Message Biblique p. 188</span><span class="t" lang="he" dir="rtl">Message Biblique עמ׳ 188</span><span class="t" lang="fr" dir="ltr">Message Biblique p. 188</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">1 Chronicles 16:1–7</span><span class="t" lang="he" dir="rtl">דברי הימים א׳ טז, א–ז</span><span class="t" lang="fr" dir="ltr">1 Chroniques 16, 1–7</span> <span class="note"><span class="t" lang="en" dir="ltr">Installation of the Ark</span><span class="t" lang="he" dir="rtl">הצבת הארון</span><span class="t" lang="fr" dir="ltr">Installation de l’Arche</span></span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-19_1ch016_001.pdf"><span class="t" lang="en" dir="ltr">Message Biblique p. 199</span><span class="t" lang="he" dir="rtl">Message Biblique עמ׳ 199</span><span class="t" lang="fr" dir="ltr">Message Biblique p. 199</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">1 Chronicles 16:8–36</span><span class="t" lang="he" dir="rtl">דברי הימים א׳ טז, ח–לו</span><span class="t" lang="fr" dir="ltr">1 Chroniques 16, 8–36</span> <span class="note"><span class="t" lang="en" dir="ltr">Song of the Ark</span><span class="t" lang="he" dir="rtl">שירת הארון</span><span class="t" lang="fr" dir="ltr">Chant de l’Arche</span></span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-20_1ch016_008.pdf"><span class="t" lang="en" dir="ltr">Message Biblique p. 204</span><span class="t" lang="he" dir="rtl">Message Biblique עמ׳ 204</span><span class="t" lang="fr" dir="ltr">Message Biblique p. 204</span></a></div></div>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">1 Chronicles 17:1–15</span><span class="t" lang="he" dir="rtl">דברי הימים א׳ יז, א–טו</span><span class="t" lang="fr" dir="ltr">1 Chroniques 17, 1–15</span> <span class="note"><span class="t" lang="en" dir="ltr">A temple for the Lord</span><span class="t" lang="he" dir="rtl">בית לה׳</span><span class="t" lang="fr" dir="ltr">Un temple pour l’Éternel</span></span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-21_1ch017_001.pdf"><span class="t" lang="en" dir="ltr">Message Biblique p. 213</span><span class="t" lang="he" dir="rtl">Message Biblique עמ׳ 213</span><span class="t" lang="fr" dir="ltr">Message Biblique p. 213</span></a></div></div>
+</details>
+<details class="book">
+<summary><span class="t" lang="en" dir="ltr">2 Chronicles</span><span class="t" lang="he" dir="rtl">דברי הימים ב׳</span><span class="t" lang="fr" dir="ltr">2 Chroniques</span><span class="count">1</span></summary>
+<div class="citation"><div class="ref"><span class="t" lang="en" dir="ltr">2 Chronicles 9:1–9</span><span class="t" lang="he" dir="rtl">דברי הימים ב׳ ט, א–ט</span><span class="t" lang="fr" dir="ltr">2 Chroniques 9, 1–9</span> <span class="note"><span class="t" lang="en" dir="ltr">Queen of Sheba – parallel</span><span class="t" lang="he" dir="rtl">מלכת שבא, מקבילה</span><span class="t" lang="fr" dir="ltr">La reine de Saba, parallèle</span></span></div><div class="files"><a class="file-link main" href="../pdf/Scores/Fondation%20Roi%20David/MBR%20-%2004%20Message%20Biblique%20Integral/03-22_1ch009_001.pdf"><span class="t" lang="en" dir="ltr">Message Biblique p. 220</span><span class="t" lang="he" dir="rtl">Message Biblique עמ׳ 220</span><span class="t" lang="fr" dir="ltr">Message Biblique p. 220</span></a></div></div>
+</details>
+</details>
+</section>
 
-<!-- NEVI'IM -->
-<div class="section">
-  <div class="section-header neviim">נביאים · Nevi'im</div>
+</main>
 
-  <div class="book">
-    <div class="book-title">שמואל א׳ · 1 Samuel <span class="count">1</span></div>
-    <div class="citation">
-      <div class="ref">1 Samuel 7:1</div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-14_1sa007_001.pdf">Message Biblique</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="book">
-    <div class="book-title">שמואל ב׳ · 2 Samuel <span class="count">3</span></div>
-    <div class="citation">
-      <div class="ref">2 Samuel 1:19–27 <span class="note">(David’s Dirge)</span></div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Editions Choudens/MBR - 01 Volume 1 Score.pdf">Vol. 1 · p.12</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">2 Samuel 7:1–17 <span class="note">(A temple for the Lord)</span></div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.156</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">2 Samuel 22 <span class="note">(David’s Song – full)</span></div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-15_2sa022_001.pdf">Message Biblique (excerpt)</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.164</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="book">
-    <div class="book-title">מלכים א׳ · 1 Kings <span class="count">1</span></div>
-    <div class="citation">
-      <div class="ref">1 Kings 10:1–13 <span class="note">(Queen of Sheba)</span></div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-16_1ki010_001.pdf">Message Biblique (excerpt)</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.177</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="book">
-    <div class="book-title">מלכים ב׳ · 2 Kings <span class="count">1</span></div>
-    <div class="citation">
-      <div class="ref">2 Kings 19:15–19 <span class="note">(Hezekiah’s prayer)</span></div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-17_2ki019_015.pdf">Message Biblique (excerpt)</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.185</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="book">
-    <div class="book-title">ישעיהו · Isaiah <span class="count">11</span></div>
-    <div class="citation">
-      <div class="ref">Isaiah 2:1</div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-32_isa002_001.pdf">Message Biblique</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Isaiah 6:1</div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-33_isa006_001.pdf">Message Biblique</a>
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_is006-001.pdf">Prosodia</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Isaiah 11:1–9</div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Editions Choudens/MBR - 02 Volume 2 Score.pdf">Vol. 2 · p.5</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Isaiah 12:1</div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-34_isa012_001.pdf">Message Biblique</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Isaiah 35:1</div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-35_isa035_001.pdf">Message Biblique</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Isaiah 37:15</div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-36_isa037_015.pdf">Message Biblique</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Isaiah 40:6</div>
-      <div class="files">
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_is040-006.PDF">Prosodia</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Isaiah 53:1</div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-37_isa053_001.pdf">Message Biblique</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Isaiah 60:1</div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-38_isa060_001.pdf">Message Biblique</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Isaiah 60:1–6</div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Editions Choudens/MBR - 03 Volume 3 Score.pdf">Vol. 3 · p.14</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Isaiah 61:1</div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-39_isa061_001.pdf">Message Biblique</a>
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_is061-001.pdf">Prosodia</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="book">
-    <div class="book-title">יחזקאל · Ezekiel <span class="count">1</span></div>
-    <div class="citation">
-      <div class="ref">Ezekiel 37:1</div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-25_eze037_001.pdf">Message Biblique</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="book">
-    <div class="book-title">יואל · Joel <span class="count">1</span></div>
-    <div class="citation">
-      <div class="ref">Joel 1:1</div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-27_joe001_001.pdf">Message Biblique</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="book">
-    <div class="book-title">עמוס · Amos <span class="count">1</span></div>
-    <div class="citation">
-      <div class="ref">Amos 1:1–9</div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Editions Choudens/MBR - 03 Volume 3 Score.pdf">Vol. 3 · p.33</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="book">
-    <div class="book-title">יונה · Jonah <span class="count">4</span></div>
-    <div class="citation">
-      <div class="ref">Jonah 1:1</div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-28_jon001_001.pdf">Message Biblique</a>
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_jo001-001.pdf">Prosodia</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Jonah 2:1</div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-29_jon002_001.pdf">Message Biblique</a>
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_jo002-001.pdf">Prosodia</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Jonah 3:1</div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-30_jon003_001.pdf">Message Biblique</a>
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_jo003-001.pdf">Prosodia</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Jonah 4:1</div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-31_jon004_001.pdf">Message Biblique</a>
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_jo004-001.pdf">Prosodia</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="book">
-    <div class="book-title">מיכה · Micah <span class="count">2</span></div>
-    <div class="citation">
-      <div class="ref">Micah 1:1</div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-40_mic001_001.pdf">Message Biblique</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Micah 4:1</div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-41_mic004_001.pdf">Message Biblique</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="book">
-    <div class="book-title">זכריה · Zechariah <span class="count">1</span></div>
-    <div class="citation">
-      <div class="ref">Zechariah 1:1</div>
-      <div class="files">
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_ze001-001.pdf">Prosodia</a>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- KETUVIM -->
-<div class="section">
-  <div class="section-header ketuvim">כתובים · Ketuvim</div>
-
-  <div class="book">
-    <div class="book-title">תהילים · Psalms <span class="count">150 + selections</span></div>
-    <div class="citation">
-      <div class="ref">Individual files</div>
-      <div class="files">
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/">psalm001–070</a>
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/">psalm071–150</a>
-      </div>
-    </div>
-	
-    <div class="citation">
-      <div class="ref">Psalm 1</div>
-      <div class="files">
-       
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm001.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 3</div>
-      <div class="files">
-        
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm003.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 6</div>
-      <div class="files">
-        
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm006.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 7</div>
-      <div class="files">
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Psalmodia/shv_ps007-001.pdf">Psalmodia</a>
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm007.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 8</div>
-      <div class="files">
-        
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm008.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 13</div>
-      <div class="files">
-       
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm013.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 16</div>
-      <div class="files">
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Psalmodia/shv_ps016_001b.pdf">Psalmodia</a>
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Psalmodia/shv_ps016_1999ed.pdf">1999 ed.</a>
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm016.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 19</div>
-      <div class="files">
-        
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm019.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 22</div>
-      <div class="files">
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Psalmodia/shv_ps022-001.pdf">Psalmodia</a>
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm022.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 23</div>
-      <div class="files">
-        
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm023.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 24</div>
-      <div class="files">
-        
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm024.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 27</div>
-      <div class="files">
-        
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm027.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 29</div>
-      <div class="files">
-        
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm029.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 34</div>
-      <div class="files">
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Psalmodia/shv_ps034-001.pdf">Psalmodia</a>
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm034.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 37</div>
-      <div class="files">
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Psalmodia/shv_ps037-001.pdf">Psalmodia</a>
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm037.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 40</div>
-      <div class="files">
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Psalmodia/shv_ps040-001.pdf">Psalmodia</a>
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm040.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 42</div>
-      <div class="files">
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Psalmodia/shv_ps042-001.pdf">Psalmodia</a>
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm042.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 43</div>
-      <div class="files">
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Psalmodia/shv_ps043-001.pdf">Psalmodia</a>
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm043.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 52</div>
-      <div class="files">
-       
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Psalmodia/shv_ps052-001.pdf">Psalmodia</a>
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm052.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 62</div>
-      <div class="files">
-       
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm062.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 67</div>
-      <div class="files">
-       
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm067.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 70</div>
-      <div class="files">
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Psalmodia/shv_ps070-001.pdf">Psalmodia</a>
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 01 Les 150 Psaumes Tome 1/psalm070.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 93</div>
-      <div class="files">
-        
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/psalm093.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 96</div>
-      <div class="files">
-        
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/psalm096.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 98</div>
-      <div class="files">
-       
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/psalm098.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 100</div>
-      <div class="files">
-       
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Psalmodia/shv_pss100_01.pdf">Psalmodia 1</a>
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Psalmodia/shv_pss100_02.pdf">Psalmodia 2</a>
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/psalm100.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 113</div>
-      <div class="files">
-       
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/psalm113.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 117</div>
-      <div class="files">
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Psalmodia/shv_ps117-001.pdf">Psalmodia</a>
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/psalm117.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 121</div>
-      <div class="files">
-       
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/psalm121.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 122</div>
-      <div class="files">
-        
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/psalm122.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 123</div>
-      <div class="files">
-        
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/psalm123.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 130</div>
-      <div class="files">
-        
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/psalm130.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 131</div>
-      <div class="files">
-        
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/psalm131.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 133</div>
-      <div class="files">
-        
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/psalm133.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 137</div>
-      <div class="files">
-        
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/psalm137.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 138</div>
-      <div class="files">
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Psalmodia/shv_ps138-001.pdf">Psalmodia</a>
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/psalm138.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 148</div>
-      <div class="files">
-       
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/psalm148.pdf">Individual</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Psalm 150</div>
-      <div class="files">
-        
-        <a class="file-link psalm" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 02 Les 150 Psaumes Tome 2/psalm150.pdf">Individual</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="book">
-    <div class="book-title">משלי · Proverbs <span class="count">3</span></div>
-    <div class="citation">
-      <div class="ref">Proverbs 31:1</div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-23_pro031_001.pdf">Message Biblique</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Proverbs 31:10</div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-24_pro031_010.pdf">Message Biblique</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Proverbs 31 (1999 ed.)</div>
-      <div class="files">
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Psalmodia/shv_pr031_1999ed.pdf">Psalmodia</a>
-      </div>
-    </div>
-  </div>
-
- <div class="book">
-    <div class="book-title">שיר השירים · Song of Songs <span class="count">2</span></div>
-    <div class="citation">
-      <div class="ref">Song of Songs 1:1–4</div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Editions Choudens/Sos1v1-4.pdf">Song of Songs 1:1–4</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Song of Songs (complete)</div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Editions Choudens/MBR - 04 Song of Songs Score.pdf">Full Score</a>
-      </div>
-    </div>
-  </div>
-  
-  <div class="book">
-    <div class="book-title">רות · Ruth <span class="count">2</span></div>
-    <div class="citation">
-      <div class="ref">Ruth (complete)</div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/06_ruth001.pdf">Ch.1</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/06_ruth002.pdf">Ch.2</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/06_ruth003.pdf">Ch.3</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/06_ruth004.pdf">Ch.4</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Ruth 1:1</div>
-      <div class="files">
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_ru001-001.pdf">Prosodia</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="book">
-    <div class="book-title">איכה · Lamentations <span class="count">2</span></div>
-    <div class="citation">
-      <div class="ref">Lamentations 1:1–2</div>
-      <div class="files">
-        
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Lamentations (complete)</div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/05_lamentations001.pdf">Ch.1</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/05_lamentations002.pdf">Ch.2</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/05_lamentations003.pdf">Ch.3</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/05_lamentations004.pdf">Ch.4</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/05_lamentations005.pdf">Ch.5</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="book">
-    <div class="book-title">קהלת · Ecclesiastes <span class="count">2</span></div>
-    <div class="citation">
-      <div class="ref">Ecclesiastes 1:1–9</div>
-      <div class="files">
-       
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Ecclesiastes (complete)</div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/04_ecclesiastes001.pdf">Ch.1</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/04_ecclesiastes002.pdf">Ch.2</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/04_ecclesiastes003.pdf">Ch.3</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/04_ecclesiastes004.pdf">Ch.4</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/04_ecclesiastes005.pdf">Ch.5</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/04_ecclesiastes006.pdf">Ch.6</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/04_ecclesiastes007.pdf">Ch.7</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/04_ecclesiastes008.pdf">Ch.8</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/04_ecclesiastes009.pdf">Ch.9</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/04_ecclesiastes010.pdf">Ch.10</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/04_ecclesiastes011.pdf">Ch.11</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/04_ecclesiastes012.pdf">Ch.12</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="book">
-    <div class="book-title">אסתר · Esther <span class="count">2</span></div>
-    <div class="citation">
-      <div class="ref">Esther 5:1–3</div>
-      <div class="files">
-        
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Esther (complete)</div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/03_esther001.pdf">Ch.1</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/03_esther002.pdf">Ch.2</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/03_esther003.pdf">Ch.3</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/03_esther004.pdf">Ch.4</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/03_esther005.pdf">Ch.5</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/03_esther006.pdf">Ch.6</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/03_esther007.pdf">Ch.7</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/03_esther008.pdf">Ch.8</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/03_esther009.pdf">Ch.9</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 03 Quatre Meghilot/03_esther010.pdf">Ch.10</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="book">
-    <div class="book-title">עזרא · Ezra <span class="count">1</span></div>
-    <div class="citation">
-      <div class="ref">Ezra 3:1</div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-26_ezr003_001.pdf">Message Biblique</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="book">
-    <div class="book-title">נחמיה · Nehemiah <span class="count">2</span></div>
-    <div class="citation">
-      <div class="ref">Nehemiah 1:1</div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-42_neh001_001.pdf">Message Biblique</a>
-        <a class="file-link other" href="https://shirhashirim.org.il/pdf/Scores/Other Scores/Prosodia/shv_ne001_1999ed.pdf">Prosodia 1999</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">Nehemiah 12 <span class="note">(Dedication of the wall of Jerusalem)</span></div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-43_neh012_027.pdf">Message Biblique (excerpt)</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.349</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="book">
-    <div class="book-title">דברי הימים א׳ · 1 Chronicles <span class="count">5</span></div>
-    <div class="citation">
-      <div class="ref">1 Chronicles 9:1</div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-22_1ch009_001.pdf">Message Biblique</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">1 Chronicles 15:14–29 <span class="note">(Transfer of the Ark)</span></div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-18_1ch015_014.pdf">Message Biblique (excerpt)</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.188</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">1 Chronicles 16:1–7 <span class="note">(Installation of the Ark)</span></div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-19_1ch016_001.pdf">Message Biblique (excerpt)</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.199</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">1 Chronicles 16:8–36 <span class="note">(Song of the Ark)</span></div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-20_1ch016_008.pdf">Message Biblique (excerpt)</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.204</a>
-      </div>
-    </div>
-    <div class="citation">
-      <div class="ref">1 Chronicles 17:1–15 <span class="note">(A temple for the Lord)</span></div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Fondation Roi David/MBR - 04 Message Biblique Integral/03-21_1ch017_001.pdf">Message Biblique (excerpt)</a>
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.213</a>
-      </div>
-    </div>
-  </div>
-
-  <div class="book">
-    <div class="book-title">דברי הימים ב׳ · 2 Chronicles <span class="count">1</span></div>
-    <div class="citation">
-      <div class="ref">2 Chronicles 9:1–9 <span class="note">(Queen of Sheba – parallel)</span></div>
-      <div class="files">
-        <a class="file-link main" href="https://shirhashirim.org.il/pdf/Scores/Message Biblique Integral.pdf">Message Integral p.220</a>
-      </div>
-    </div>
-  </div>
-</div>
-
-<footer>
-  <p>Sources:  Suzanne Haïk-Vantoura – <em>La Musique de la Bible Révélée</em></p>
-</footer>
-
+<footer><span class="t" lang="en" dir="ltr">The Music of the Bible Revealed, by Suzanne Haïk-Vantoura</span><span class="t" lang="he" dir="rtl">מוזיקת המקרא המפוענחת, סוזן הייק־ונטורה</span><span class="t" lang="fr" dir="ltr">La Musique de la Bible révélée, de Suzanne Haïk-Vantoura</span><a class="fb" href="https://www.facebook.com/biblerevealed/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-3 0-5 2-5 5v2H6v4h3v7h4v-7h3l1-4h-4V9c0-.6.4-1 1-1z"/></svg><span class="t" lang="en" dir="ltr">Join us on Facebook</span><span class="t" lang="he" dir="rtl">הצטרפו אלינו בפייסבוק</span><span class="t" lang="fr" dir="ltr">Rejoignez-nous sur Facebook</span></a></footer>
 </body>
 </html>

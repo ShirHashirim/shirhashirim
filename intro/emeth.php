@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html>
    <head>
-      <link rel="stylesheet" href="/css/Lassus-webfont.css" type="text/css">
-      <link rel="stylesheet" href="/css/SBLHebrew-webfont.css" type="text/css">
+      <!-- needs the Lassus music font -->
+      <link rel="stylesheet" href="/css/MagalithTanachPro-webfont.css" type="text/css">
       <link rel="stylesheet" href="/css/EzraSIL-webfont.css" type="text/css">
       <link rel="stylesheet" href="/css/CharisSIL-webfont.css" type="text/css">
       <link rel="stylesheet" href="/css/FHACondensedFrench-webfont.css" type="text/css">
@@ -35,13 +35,13 @@ table, th, td {
 		</tr>
 		<tr>
 			<td style="text-align:center"><em><span style="font-family:Comic Sans MS,cursive">end</span></em></td>
-			<td><span style="font-family:"SBL Hebrew">אֽ</span></td>
-			<td><span style="font-family:"SBL Hebrew">אֽ</span></td>
-			<td><span style="font-family:"SBL Hebrew">אֽ</span></td>
-			<td><span style="font-family:"SBL Hebrew">אֽ</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">אֽ</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">אֽ</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">אֽ</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">אֽ</span></td>
 		</tr>
 		<tr>
-			<td style="text-align:center"><span style="font-family:"SBL Hebrew">סִלּֽוּק</span></td>
+			<td style="text-align:center"><span style="font-family:'Magalith Tanach Pro',serif">סִלּֽוּק</span></td>
 		</tr>
 				<tr>
 			<td style="text-align:center"><span style="font-family:Lucida Sans Unicode,Lucida Grande,sans-serif">Merkha</span></td>
@@ -52,13 +52,13 @@ table, th, td {
 		</tr>
 		<tr>
 			<td style="text-align:center"><em><span style="font-family:Comic Sans MS,cursive">prolonging</span></em></td>
-			<td><span style="font-family:"SBL Hebrew">א֥</span></td>
-			<td><span style="font-family:"SBL Hebrew">א֥</span></td>
-			<td><span style="font-family:"SBL Hebrew">א֥</span></td>
-			<td><span style="font-family:"SBL Hebrew">א֥</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">א֥</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">א֥</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">א֥</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">א֥</span></td>
 		</tr>
 		<tr>
-			<td style="text-align:center"><span style="font-family:"SBL Hebrew">מֵרְכָ֥א</span></td>
+			<td style="text-align:center"><span style="font-family:'Magalith Tanach Pro',serif">מֵרְכָ֥א</span></td>
 		</tr>
 						<tr>
 			<td style="text-align:center"><span style="font-family:Lucida Sans Unicode,Lucida Grande,sans-serif">Tipha</span></td>
@@ -69,13 +69,13 @@ table, th, td {
 		</tr>
 		<tr>
 			<td style="text-align:center"><em><span style="font-family:Comic Sans MS,cursive">palm</span></em></td>
-			<td><span style="font-family:"SBL Hebrew">א֖</span></td>
-			<td><span style="font-family:"SBL Hebrew">א֖</span></td>
-			<td><span style="font-family:"SBL Hebrew">א֖</span></td>
-			<td><span style="font-family:"SBL Hebrew">א֖</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">א֖</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">א֖</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">א֖</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">א֖</span></td>
 		</tr>
 		<tr>
-			<td style="text-align:center"><span style="font-family:"SBL Hebrew">טִפְּחָ֖א</span></td>
+			<td style="text-align:center"><span style="font-family:'Magalith Tanach Pro',serif">טִפְּחָ֖א</span></td>
 		</tr>
 						<tr>
 			<td style="text-align:center"><span style="font-family:Lucida Sans Unicode,Lucida Grande,sans-serif">Atnah</span></td>
@@ -86,13 +86,13 @@ table, th, td {
 		</tr>
 		<tr>
 			<td style="text-align:center"><em><span style="font-family:Comic Sans MS,cursive">rest</span></em></td>
-			<td><span style="font-family:"SBL Hebrew">א֑</span></td>
-			<td><span style="font-family:"SBL Hebrew">א֑</span></td>
-			<td><span style="font-family:"SBL Hebrew">א֑</span></td>
-			<td><span style="font-family:"SBL Hebrew">א֑</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">א֑</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">א֑</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">א֑</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">א֑</span></td>
 		</tr>
 		<tr>
-			<td style="text-align:center"><span style="font-family:"SBL Hebrew">אֶתְנַחְתָּ֑א</span></td>
+			<td style="text-align:center"><span style="font-family:'Magalith Tanach Pro',serif">אֶתְנַחְתָּ֑א</span></td>
 		</tr>
 					<tr>
 			<td style="text-align:center"><span style="font-family:Lucida Sans Unicode,Lucida Grande,sans-serif">Mounah</span></td>
@@ -103,13 +103,13 @@ table, th, td {
 		</tr>
 		<tr>
 			<td style="text-align:center"><em><span style="font-family:Comic Sans MS,cursive">set</span></em></td>
-			<td><span style="font-family:"SBL Hebrew">א֣</span></td>
-			<td><span style="font-family:"SBL Hebrew">א֣</span></td>
-			<td><span style="font-family:"SBL Hebrew">א֣</span></td>
-			<td><span style="font-family:"SBL Hebrew">א֣</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">א֣</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">א֣</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">א֣</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">א֣</span></td>
 		</tr>
 		<tr>
-			<td style="text-align:center"><span style="font-family:"SBL Hebrew">מֻנַּ֣ח</span></td>
+			<td style="text-align:center"><span style="font-family:'Magalith Tanach Pro',serif">מֻנַּ֣ח</span></td>
 		</tr>
 				<tr>
 			<td style="text-align:center"><span style="font-family:Lucida Sans Unicode,Lucida Grande,sans-serif">Mahpakh</span></td>
@@ -120,13 +120,13 @@ table, th, td {
 		</tr>
 		<tr>
 			<td style="text-align:center"><em><span style="font-family:Comic Sans MS,cursive">turn-over</span></em></td>
-			<td><span style="font-family:"SBL Hebrew">א֚</span></td>
-			<td><span style="font-family:"SBL Hebrew">א֚</span></td>
-			<td><span style="font-family:"SBL Hebrew">א֚</span></td>
-			<td><span style="font-family:"SBL Hebrew">א֚</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">א֤</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">א֤</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">א֤</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">א֤</span></td>
 		</tr>
 		<tr>
-			<td style="text-align:center"><span style="font-family:"SBL Hebrew">מַהְפַּ֤ך</span></td>
+			<td style="text-align:center"><span style="font-family:'Magalith Tanach Pro',serif">מַהְפַּ֤ך</span></td>
 		</tr>
 				<tr>
 			<td style="text-align:center"><span style="font-family:Lucida Sans Unicode,Lucida Grande,sans-serif">Tevir</span></td>
@@ -137,13 +137,13 @@ table, th, td {
 		</tr>
 		<tr>
 			<td style="text-align:center"><em><span style="font-family:Comic Sans MS,cursive">broken</span></em></td>
-			<td><span style="font-family:"SBL Hebrew">א֛</span></td>
-			<td><span style="font-family:"SBL Hebrew">א֛</span></td>
-			<td><span style="font-family:"SBL Hebrew">א֛</span></td>
-			<td><span style="font-family:"SBL Hebrew">א֛</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">א֛</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">א֛</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">א֛</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">א֛</span></td>
 		</tr>
 		<tr>
-			<td style="text-align:center"><span style="font-family:"SBL Hebrew">תְּבִ֛יר</span></td>
+			<td style="text-align:center"><span style="font-family:'Magalith Tanach Pro',serif">תְּבִ֛יר</span></td>
 		</tr>
 				<tr>
 			<td style="text-align:center"><span style="font-family:Lucida Sans Unicode,Lucida Grande,sans-serif">Darga</span></td>
@@ -154,13 +154,13 @@ table, th, td {
 		</tr>
 		<tr>
 			<td style="text-align:center"><em><span style="font-family:Comic Sans MS,cursive">trill</span></em></td>
-			<td><span style="font-family:"SBL Hebrew">א֧</span></td>
-			<td><span style="font-family:"SBL Hebrew">א֧</span></td>
-			<td><span style="font-family:"SBL Hebrew">א֧</span></td>
-			<td><span style="font-family:"SBL Hebrew">א֧</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">א֧</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">א֧</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">א֧</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">א֧</span></td>
 		</tr>
 		<tr>
-			<td style="text-align:center"><span style="font-family:"SBL Hebrew">דַּרְגָּ֧א</span></td>
+			<td style="text-align:center"><span style="font-family:'Magalith Tanach Pro',serif">דַּרְגָּ֧א</span></td>
 		</tr>
 				<tr>
 			<td style="text-align:center"><span style="font-family:Lucida Sans Unicode,Lucida Grande,sans-serif">Galgal</span></td>
@@ -171,13 +171,13 @@ table, th, td {
 		</tr>
 		<tr>
 			<td style="text-align:center"><em><span style="font-family:Comic Sans MS,cursive">wheel</span></em></td>
-			<td><span style="font-family:"SBL Hebrew">א֪</span></td>
-			<td><span style="font-family:"SBL Hebrew">א֪</span></td>
-			<td><span style="font-family:"SBL Hebrew">א֪</span></td>
-			<td><span style="font-family:"SBL Hebrew">א֪</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">א֪</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">א֪</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">א֪</span></td>
+			<td><span style="font-family:'Magalith Tanach Pro',serif">א֪</span></td>
 		</tr>
 		<tr>
-			<td style="text-align:center"><span style="font-family:"SBL Hebrew">גַּלְגַּ֪ל</span></td>
+			<td style="text-align:center"><span style="font-family:'Magalith Tanach Pro',serif">גַּלְגַּ֪ל</span></td>
 		</tr>
 		</tbody>
 		</table>
